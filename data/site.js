@@ -272,10 +272,11 @@ LAB.site = {
     { id: "director",    label: { en: "Director",               el: "Διευθυντής" } },
     { id: "faculty",     label: { en: "Faculty",                el: "Μέλη ΔΕΠ" } },
     { id: "emeriti",     label: { en: "Emeriti",                el: "Ομότιμοι Καθηγητές" } },
-    { id: "researchers", label: { en: "Researchers & Postdocs", el: "Ερευνητές & Μεταδιδάκτορες" } },
+    { id: "researchers", label: { en: "Postdocs", el: "Μεταδιδάκτορες" } },
     { id: "phd",         label: { en: "PhD Students",           el: "Υποψήφιοι Διδάκτορες" } },
     { id: "msc",         label: { en: "MSc Students",           el: "Μεταπτυχιακοί Φοιτητές" } },
-    { id: "staff",       label: { en: "Staff",                  el: "Προσωπικό" } },
+    { id: "staff",       label: { en: "Technical Staff",        el: "Τεχνικό Προσωπικό" } },
+    { id: "external",    label: { en: "External Collaborators", el: "Εξωτερικοί Συνεργάτες" } },
     { id: "former",      label: { en: "Former Members",         el: "Πρώην Μέλη" } }
   ],
 

@@ -13,7 +13,7 @@
  *  {
  *    id: "name-surname",              // unique, lowercase, no spaces → member.html?id=name-surname
  *    name:     { en: "Name Surname", el: "Όνομα Επώνυμο" },
- *    group:    "phd",                 // director | faculty | emeriti | researchers | phd | msc | staff | former
+ *    group:    "phd",                 // director | faculty | emeriti | researchers | phd | msc | staff | external | former
  *                                     // (list & order: memberGroups in data/site.js)
  *    position: { en: "PhD Student", el: "Υποψήφιος Διδάκτωρ" },
  *    photo:    "images/members/name-surname.jpg",  // any size; cropped automatically
@@ -38,7 +38,7 @@
 window.LAB = window.LAB || {};
 
 LAB.members = [
-  /* ---------------- Faculty ---------------- */
+  /* ---------------- Faculty / senior members ---------------- */
   {
     id: "dimitrios-sampsonidis",
     name: { en: "Dimitrios Sampsonidis", el: "Δημήτριος Σαμψωνίδης" },
@@ -47,38 +47,17 @@ LAB.members = [
     photo: "images/members/dimitrios-sampsonidis.jpg",
     email: "sampson@physics.auth.gr",
     cv: "https://www.physics.auth.gr/uploads/person/translation/cv/217/CV-Sampsonidis.pdf",
-    research: ["atlas-lhc","ifigeneia"]
-  },
-
-  {
-    id: "ilias-savvidis",
-    name: { en: "Ilias Savvidis", el: "Ηλίας Σαββίδης" },
-    group: "faculty",
-    position: { en: "Professor", el: "Καθηγητής" },
-    photo: "images/members/ilias-savvidis.jpg",
-    email: "savvidis@physics.auth.gr",
-    cv: "https://www.physics.auth.gr/uploads/person/translation/cv/213/CV_Savvidis.pdf",
-    research: ["cast", "ntof"]
+    research: ["atlas-lhc","ifigeneia"],
+    order: 1
   },
   {
-    id: "alexandra-ioannidou",
-    name: { en: "Alexandra Ioannidou", el: "Αλεξάνδρα Ιωαννίδου" },
+    id: "christos-lampoudis",
+    name: { en: "Christos Lampoudis", el: "Χρήστος Λαμπούδης" },
     group: "faculty",
-    position: { en: "Professor", el: "Καθηγήτρια" },
-    photo: "images/members/alexandra-ioannidou.jpg",
-    email: "anta@physics.auth.gr",
-    cv: "https://www.linkedin.com/in/alexandra-ioannidou-6ba36b44",
-    research: ["data-analysis-ml"]
-  },
-  {
-    id: "stylianos-stoulos",
-    name: { en: "Stylianos Stoulos", el: "Στυλιανός Στούλος" },
-    group: "faculty",
-    position: { en: "Professor", el: "Καθηγητής" },
-    photo: "images/members/stylianos-stoulos.jpg",
-    email: "stoulos@auth.gr",
-    cv: "https://www.physics.auth.gr/uploads/person/translation/cv/218/6ac91825-42f5-47b9-9656-cb3f59564a84.pdf",
-    research: ["muon-tomography", "data-analysis-ml"]
+    position: { en: "Assistant Professor", el: "Επίκουρος Καθηγητής" },
+    email: "clampoud@auth.ch",
+    cv: "https://www.physics.auth.gr/uploads/person/translation/cv/552/66dc90c4-ee17-4530-b702-fee14d71ad6b.pdf",
+    order: 2
   },
   {
     id: "konstantinos-kordas",
@@ -88,25 +67,50 @@ LAB.members = [
     photo: "images/members/konstantinos-kordas.jpg",
     email: "kostas.kordas@cern.ch",
     cv: "https://www.physics.auth.gr/wp-content/uploads/2026/05/Kordas_shortCV_2026_gr.pdf",
-    research: ["atlas-lhc"]
+    research: ["atlas-lhc"],
+    order: 3
   },
   {
-    id: "christos-lampoudis",
-    name: { en: "Christos Lampoudis", el: "Χρήστος Λαμπούδης" },
-    group: "faculty",
-    position: { en: "Assistant Professor", el: "Επίκουρος Καθηγητής" },
-    email: "clampoud@auth.ch",
-    cv: "https://www.physics.auth.gr/uploads/person/translation/cv/552/66dc90c4-ee17-4530-b702-fee14d71ad6b.pdf"
-  },
-
-    {
     id: "spyros-argyropoulos",
     name: { en: "Spyros Argyropoulos", el: "Σπύρος Αργυρόπουλος" },
     group: "faculty",
-    position: { en: "Associate Professor", el: "Αναπληρωτής Καθηγητής" }, 
+    position: { en: "Associate Professor", el: "Αναπληρωτής Καθηγητής" },
     photo: "images/members/spyros-argyropoulos.jpg",
     email: "spyros.argyropoulos@cern.ch",
-    cv: "https://sargyrop.web.cern.ch/"
+    cv: "https://sargyrop.web.cern.ch/",
+    order: 4
+  },
+  {
+    id: "yannis-papaphilippou",
+    name: { en: "Yannis Papaphilippou", el: "Γιάννης Παπαφιλίππου" },
+    group: "faculty",
+    email: "",
+    cv: "",
+    order: 5
+  },
+  {
+    id: "eleni-vagena",
+    name: { en: "Eleni Vagena", el: "Ελένη Βαγενά" },
+    group: "faculty",
+    email: "",
+    cv: "",
+    order: 6
+  },
+  {
+    id: "spyros-tzamarias",
+    name: { en: "Spyros Tzamarias", el: "Σπύρος Τζαμαρίας" },
+    group: "faculty",
+    email: "",
+    cv: "",
+    order: 7
+  },
+  {
+    id: "spyros-kompogiannis",
+    name: { en: "Spyros Kompogiannis", el: "Σπύρος Κομπογιάννης" },
+    group: "faculty",
+    email: "",
+    cv: "",
+    order: 8
   },
 
   /* ---------------- Emeriti ---------------- */
@@ -120,41 +124,17 @@ LAB.members = [
     cv: "https://www.physics.auth.gr/wp-content/uploads/2025/02/Petridou-chariclia-cv.pdf",
     research: ["atlas-lhc"]
   },
-  
+
+  /* ---------------- Postdocs ---------------- */
   {
-    id: "anastasios-liolios",
-    name: { en: "Anastasios Liolios", el: "Αναστάσιος Λιόλιος" },
-    group: "emeriti",
-    position: { en: "Professor Emeritus", el: "Ομότιμος Καθηγητής" },
-    photo: "images/members/anastasios-liolios.jpg",
-    email: "anastasios.liolios@cern.ch",
-    cv: "https://www.physics.auth.gr/wp-content/uploads/2025/02/liolios-cv.pdf", 
-
-    research: ["accelerator-physics", "instrumentation", "cast"]
+    id: "fanouria-antoniou",
+    name: { en: "Dr. Fanouria Antoniou", el: "Δρ. Φανούρια Αντωνίου" },
+    group: "researchers",
+    position: { en: "Postdoctoral Researcher", el: "Μεταδιδακτορική Ερευνήτρια" },
+    email: "",
+    cv: "",
+    order: 1
   },
-
-    {
-    id: "giorgos-kitis",
-    name: { en: "Georgios Kitis", el: "Γεώργιος Κίτης" },
-    group: "emeriti",
-    position: { en: "Professor Emeritus", el: "Ομότιμος Καθηγητής" },
-    photo: "images/members/giorgos-kitis.jpg",
-    email: "gkitis@physics.auth.gr",
-    cv: "https://www.physics.auth.gr/wp-content/uploads/2025/02/georgios-kitis-cv.pdf", 
-    },
-  
-   {
-    id: "christos-eleftheriadis",
-    name: { en: "Christos Eleftheriadis", el: "Χρήστος Ελευθεριάδης" },
-    group: "emeriti",
-    position: { en: "Professor Emeritus", el: "Ομότιμος Καθηγητής" },
-    photo: "images/members/christos-eleftheriadis.jpg",
-    email: "xrh@auth.gr",
-    cv: "https://www.physics.auth.gr/uploads/person/translation/cv/209/e395ea71-c3b4-4b52-9727-c36030e3552d.pdf",
-
-  },
-
-  /* ---------------- Researchers & Postdocs ---------------- */
   {
     id: "angelos-tsiamis",
     name: { en: "Dr. Angelos Tsiamis", el: "Δρ. Άγγελος Τσιάμης" },
@@ -162,19 +142,20 @@ LAB.members = [
     position: { en: "Postdoctoral Researcher", el: "Μεταδιδακτορικός Ερευνητής" },
     photo: "images/members/angelos-tsiamis.jpg",
     email: "atsiamis@cern.ch",
-    cv: ""
-  },
-  {
-    id: "eirini-kasimi",
-    name: { en: "Dr. Eirini Kasimi", el: "Δρ. Ειρήνη Κασίμη" },
-    group: "researchers",
-    position: { en: "Researcher", el: "Ερευνήτρια" },
-    photo: "images/members/eirini-kasimi.jpg",
-    email: "eirini.kasimi@cern.ch",
-    cv: ""
+    cv: "",
+    order: 2
   },
 
   /* ---------------- PhD students ---------------- */
+  {
+    id: "dimitra-amperiadou",
+    name: { en: "Dimitra Amperiadou", el: "Δήμητρα Αμπεριάδου" },
+    group: "phd",
+    position: { en: "PhD Student", el: "Υποψήφια Διδάκτωρ" },
+    email: "",
+    cv: "",
+    order: 1
+  },
   {
     id: "ioannis-karakoulias",
     name: { en: "Ioannis Karakoulias", el: "Ιωάννης Καρακούλιας" },
@@ -182,40 +163,8 @@ LAB.members = [
     position: { en: "PhD Student", el: "Υποψήφιος Διδάκτωρ" },
     photo: "images/members/ioannis-karakoulias.jpg",
     email: "ioannis.karakoulias@cern.ch",
-    cv: ""
-  },
-  {
-    id: "eliana-kapsali",
-    name: { en: "Eliana Kapsali", el: "Ελιάνα Καψάλη" },
-    group: "phd",
-    position: { en: "PhD Student", el: "Υποψήφια Διδάκτωρ" },
-    email: "eliana.kapsali@cern.ch",
-    cv: ""
-  },
-  
-  {
-    id: "eleni-papadimitriou",
-    name: { en: "Eleni Papadimitriou", el: "Ελένη Παπαδημητρίου" },
-    group: "phd",
-    email: "eleni.papadimitriou@cern.ch",
-    cv: ""
-  },
-  
-  {
-    id: "iakovos-tsouros",
-    name: { en: "Iakovos Tsouros", el: "Ιάκωβος Τσούρος" },
-    group: "phd",
-    position: { en: "PhD Student", el: "Υποψήφιος Διδάκτωρ" },
-    email: "iakovos.tsouros@gmail.com",
-    cv: ""
-  },
-  {
-    id: "evangelos-samouilides",
-    name: { en: "Evangelos Samouilides", el: "Ευάγγελος Σαμουηλίδης" },
-    group: "phd",
-    position: { en: "PhD Student", el: "Υποψήφιος Διδάκτωρ" },
-    email: "esamouil@physics.auth.gr",
-    cv: ""
+    cv: "",
+    order: 2
   },
   {
     id: "giorgos-dianos",
@@ -223,23 +172,62 @@ LAB.members = [
     group: "phd",
     position: { en: "PhD Student", el: "Υποψήφιος Διδάκτωρ" },
     email: "georgios.dianos@cern.ch",
-    cv: ""
+    cv: "",
+    order: 3
   },
-
-  /* ---------------- MSc students ---------------- */
   {
-    id: "alexandros-gardikiotis",
-    name: { en: "Alexandros Gardikiotis", el: "Αλέξανδρος Γαρδικιώτης" },
-    group: "msc",
-    position: { en: "MSc Student", el: "Μεταπτυχιακός Φοιτητής" },
-    email: "agardik@auth.gr",
+    id: "iakovos-tsouros",
+    name: { en: "Iakovos Tsouros", el: "Ιάκωβος Τσούρος" },
+    group: "phd",
+    position: { en: "PhD Student", el: "Υποψήφιος Διδάκτωρ" },
+    email: "iakovos.tsouros@gmail.com",
+    cv: "",
+    order: 4
+  },
+  {
+    id: "eleni-papadimitriou",
+    name: { en: "Eleni Papadimitriou", el: "Ελένη Παπαδημητρίου" },
+    group: "phd",
+    position: { en: "PhD Student", el: "Υποψήφια Διδάκτωρ" },
+    email: "eleni.papadimitriou@cern.ch",
+    cv: "",
+    order: 5
+  },
+  {
+    id: "eliana-kapsali",
+    name: { en: "Eliana Kapsali", el: "Ελιάνα Καψάλη" },
+    group: "phd",
+    position: { en: "PhD Student", el: "Υποψήφια Διδάκτωρ" },
+    email: "eliana.kapsali@cern.ch",
+    cv: "",
+    order: 6
+  },
+
+  /* ---------------- Technical staff ---------------- */
+  {
+    id: "tasos-argyris",
+    name: { en: "Tasos Argyris", el: "Τάσος Αργύρης" },
+    group: "staff",
+    position: { en: "Technician", el: "Τεχνικός" },
+    email: "",
     cv: ""
   },
 
-  /* ---------------- Group not yet set (the old site showed no role) ---------------- */
-
-
-
-  /* ---------------- Former members ---------------- */
-
+  /* ---------------- External collaborators ---------------- */
+  {
+    id: "niko-civelli",
+    name: { en: "Niko Civelli", el: "Niko Civelli" },
+    group: "external",
+    position: { en: "External Collaborator", el: "Εξωτερικός Συνεργάτης" },
+    email: "",
+    cv: ""
+  },
+  {
+    id: "emanuele-romano",
+    name: { en: "Emanuele Romano", el: "Emanuele Romano" },
+    group: "external",
+    position: { en: "External Collaborator", el: "Εξωτερικός Συνεργάτης" },
+    email: "",
+    cv: ""
+  }
 ];
