@@ -145,6 +145,16 @@ LAB.members = [
     cv: "",
     order: 2
   },
+  {
+    id: "eirini-kasimi",
+    name: { en: "Dr. Eirini Kasimi", el: "Δρ. Ειρήνη Κασίμη" },
+    group: "researchers",
+    position: { en: "Postdoctoral Researcher", el: "Μεταδιδακτορική Ερευνήτρια" },
+    photo: "images/members/eirini-kasimi.jpg",
+    email: "eirini.kasimi@cern.ch",
+    cv: "",
+    order: 3
+  },
 
   /* ---------------- PhD students ---------------- */
   {
