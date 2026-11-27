@@ -38,7 +38,7 @@
 window.LAB = window.LAB || {};
 
 LAB.members = [
-  /* ---------------- Faculty / senior members ---------------- */
+  /* ---------------- People (group "faculty") ---------------- */
   {
     id: "dimitrios-sampsonidis",
     name: { en: "Dimitrios Sampsonidis", el: "Δημήτριος Σαμψωνίδης" },
@@ -102,7 +102,7 @@ LAB.members = [
     group: "faculty",
     email: "",
     cv: "",
-    order: 7
+    order: 8
   },
   {
     id: "spyros-kompogiannis",
@@ -110,19 +110,19 @@ LAB.members = [
     group: "faculty",
     email: "",
     cv: "",
-    order: 8
+    order: 9
   },
 
-  /* ---------------- Emeriti ---------------- */
-  {
+    {
     id: "charikleia-petridou",
     name: { en: "Charikleia Petridou", el: "Χαρίκλεια Πετρίδου" },
-    group: "emeriti",
+    group: "faculty",
     position: { en: "Professor Emerita", el: "Ομότιμη Καθηγήτρια" },
     photo: "images/members/charikleia-petridou.jpg",
     email: "petridou@physics.auth.gr",
     cv: "https://www.physics.auth.gr/wp-content/uploads/2025/02/Petridou-chariclia-cv.pdf",
-    research: ["atlas-lhc"]
+    research: ["atlas-lhc"],
+    order: 7
   },
 
   /* ---------------- Postdocs ---------------- */

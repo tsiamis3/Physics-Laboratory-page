@@ -270,7 +270,7 @@ LAB.site = {
   /* Groups on the Members page, in this order. Each member has  group: "<id>"  */
   memberGroups: [
     { id: "director",    label: { en: "Director",               el: "Διευθυντής" } },
-    { id: "faculty",     label: { en: "Faculty",                el: "Μέλη ΔΕΠ" } },
+    { id: "faculty",     label: { en: "People",                 el: "Μέλη" } },
     { id: "emeriti",     label: { en: "Emeriti",                el: "Ομότιμοι Καθηγητές" } },
     { id: "researchers", label: { en: "Postdocs", el: "Μεταδιδάκτορες" } },
     { id: "phd",         label: { en: "PhD Students",           el: "Υποψήφιοι Διδάκτορες" } },
