@@ -664,7 +664,9 @@
     render() {
       const i = this.i, ui = this.ui, H = SITE.home || {}, C = this.site.col;
       this.setTitle("");
-      const research = C.research.items(), projects = C.projects.items(), news = C.news.items().slice(0, H.newsCount ?? 3);
+      const show = Object.assign({ research: true, projects: true, partners: true, news: true }, H.show || {});
+      const research = show.research ? C.research.items() : [], projects = show.projects ? C.projects.items() : [],
+        news = show.news ? C.news.items().slice(0, H.newsCount ?? 3) : [];
       this.main.innerHTML = `
         <section class="hero${H.heroImage ? " hero--image" : ""}"${H.heroImage ? ` style="--hero-img:url('${esc(new URL(H.heroImage, location.href).href)}')"` : ""}>
           <canvas class="hero__canvas" aria-hidden="true"></canvas>
@@ -706,7 +708,7 @@
             <a class="more-link reveal" href="projects.html">${esc(i.t("viewAll"))} →</a></div>
           <div class="grid grid--cards">${projects.slice(0, 6).map((p, k) => C.projects.card(p, k)).join("")}</div></div></section>` : ""}
 
-        ${partnersSection(i)}
+        ${show.partners ? partnersSection(i) : ""}
 
         ${news.length ? `<section class="section"><div class="container container--narrow">
           <div class="section__headrow"><h2 class="section__title reveal">${esc(i.t("home.news"))}</h2>
@@ -1016,7 +1018,8 @@
       const ok = (t) => t && /^[\w-]+$/.test(t) && (!(SITE.themes || []).length || SITE.themes.some((x) => x.id === t));
       const q = new URLSearchParams(location.search).get("theme");
       let saved = null; try { saved = localStorage.getItem("lab-theme"); } catch (e) { /* no storage */ }
-      const theme = (ok(q) && q) || (ok(saved) && saved) || SITE.theme || "scientific";
+      if (ok(q)) { try { localStorage.setItem("lab-theme", q); } catch (e) { /* ignore */ } }   // a theme link is remembered
+      const theme = (ok(q) && q) || (ok(saved) && saved) || SITE.theme || "scientific-static";
       this.themeReady = this.loadTheme(theme);
     }
     loadTheme(theme) {

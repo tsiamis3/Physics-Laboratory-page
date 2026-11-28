@@ -13,16 +13,17 @@ window.LAB = window.LAB || {};
 LAB.site = {
   /* ---------- Look ---------- */
   /* Default theme = a file in assets/css/themes/ (without .css).
-   * Visitors can switch with the 🎨 button in the menu (their choice is remembered).
-   * Direct link to a theme: add ?theme=tavern to the address. */
-  theme: "scientific",
-  showThemeSwitcher: true,           // false = hide the theme button
-  themes: [                          // themes offered in the button (id = file name)
-    { id: "scientific",        swatch: "#12325c", label: { en: "Scientific",        el: "Επιστημονικό" } },
-    { id: "scientific-static", swatch: "#0f8b8d", label: { en: "Scientific (still)", el: "Επιστημονικό (χωρίς κίνηση)" } },
-    { id: "lab",               swatch: "#e8590c", label: { en: "Laboratory",        el: "Εργαστήριο" } },
-    { id: "tavern",            swatch: "#8b5a2b", label: { en: "Tavern",            el: "Ταβέρνα" } },
-    { id: "dark-lab",          swatch: "#f2b33d", label: { en: "Dark",              el: "Σκούρο" } }
+   * Other themes open only with a link, e.g.  index.html?theme=quantum1920
+   * (the browser then remembers it; ?theme=scientific-static goes back to the default). */
+  theme: "scientific-static",
+  showThemeSwitcher: false,          // true = show a theme button in the menu
+  themes: [                          // allowed themes (id = file name)
+    { id: "scientific-static", swatch: "#0f8b8d", label: { en: "Scientific",              el: "Επιστημονικό" } },
+    { id: "scientific",        swatch: "#12325c", label: { en: "Scientific (animated)",   el: "Επιστημονικό (με κίνηση)" } },
+    { id: "lab",               swatch: "#e8590c", label: { en: "Laboratory",              el: "Εργαστήριο" } },
+    { id: "tavern",            swatch: "#8b5a2b", label: { en: "Tavern",                  el: "Ταβέρνα" } },
+    { id: "quantum1920",       swatch: "#b8964a", label: { en: "1920s Quantum",           el: "Κβαντική δεκαετία 1920" } },
+    { id: "dark-lab",          swatch: "#f2b33d", label: { en: "Dark",                    el: "Σκούρο" } }
   ],
 
   /* ---------- Languages ---------- */
@@ -120,7 +121,9 @@ LAB.site = {
       { value: 24, suffix: "",  label: { en: "Years of cooperation with CERN", el: "Χρόνια συνεργασίας με το CERN" } },
       { value: 10, suffix: "+", label: { en: "Research staff", el: "Ερευνητικό προσωπικό" } }
     ],
-    newsCount: 3            // how many news items on the home page
+    newsCount: 3,           // how many news items on the home page (if news is shown)
+    /* Sections under "The lab in numbers" (true = show) */
+    show: { research: false, projects: false, partners: false, news: false }
   },
 
   /* ================= ABOUT ================= */

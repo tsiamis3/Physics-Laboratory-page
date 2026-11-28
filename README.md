@@ -83,12 +83,12 @@ Long texts accept simple HTML: `<p>`, `<strong>`, `<em>`, `<ul><li>`, `<a href="
 
 ## 4. Other things
 
-* **Themes:** the 🎨 button in the menu switches theme (remembered per browser). Available:
-  `scientific` (default), `scientific-static` (same, no particle animation), `lab`, `tavern`, `dark-lab`.
-  Default theme and the list in the button: `theme` / `themes` in `data/site.js`
-  (`showThemeSwitcher: false` hides the button). Direct link: `?theme=tavern`.
-  New theme = copy a file in `assets/css/themes/`, change it, add it to `themes` in `site.js`.
-  A theme can turn off the header animation with `:root { --hero-tracks: off; }`.
+* **Themes:** default is `theme` in `data/site.js` (now `scientific-static`). Other themes open only by link:
+  `?theme=scientific` (with particle animation), `?theme=lab`, `?theme=tavern`, `?theme=quantum1920`, `?theme=dark-lab`.
+  The browser remembers a theme link; `?theme=scientific-static` returns to the default.
+  `showThemeSwitcher: true` in `site.js` brings back a theme button in the menu.
+  New theme = copy a file in `assets/css/themes/`, change it, add its id to `themes` in `site.js`.
+  A theme turns off the header animation with `:root { --hero-tracks: off; }`.
 * **Language:** the EL/EN button in the header (remembered per browser). Direct link: `?lang=el`.
 * **Hide without deleting:** add `hidden: true` to any entry.
 * **Order:** add `order: 1, 2, …` to any entry (smaller first).
