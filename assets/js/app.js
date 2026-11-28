@@ -1026,7 +1026,7 @@
       if (!link) return Promise.resolve();
       const ver = link.getAttribute("href").split("?")[1] || "";
       const href = `assets/css/themes/${theme}.css${ver ? "?" + ver : ""}`;
-      if (link.getAttribute("href") === href && link.sheet) return Promise.resolve();
+      if (link.getAttribute("href") === href && link.sheet && (link.sheet.href || "").includes(`/${theme}.css`) && link.sheet.cssRules.length) return Promise.resolve();
       return new Promise((res) => {
         const done = () => res(); link.addEventListener("load", done, { once: true }); link.addEventListener("error", done, { once: true });
         if (link.getAttribute("href") !== href) link.setAttribute("href", href);;
