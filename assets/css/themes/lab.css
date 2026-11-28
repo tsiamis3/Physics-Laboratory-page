@@ -1,0 +1,91 @@
+/* =====================================================================
+ *  THEME: lab  — laboratory / instrument vibe
+ *  Graph-paper pages, technical-drawing cards, safety-orange accents,
+ *  an oscilloscope screen in the header (green phosphor traces).
+ * ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --font-body: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --c-bg: #f4f6f3;
+  --c-bg-alt: #e9ede7;
+  --c-surface: #ffffff;
+  --c-text: #1c2421;
+  --c-muted: #56625c;
+  --c-border: #c7cfc9;
+  --c-primary: #1f2b27;
+  --c-primary-contrast: #ffffff;
+  --c-accent: #e8590c;               /* safety orange */
+  --c-accent-soft: #fde8db;
+
+  --c-ongoing: #2f9e44;
+  --c-completed: #6b7280;
+  --c-announcement: #e8590c;
+  --c-event: #1971c2;
+  --c-position: #c92a2a;
+
+  --header-bg: rgba(244, 246, 243, 0.94);
+  --header-text: #1f2b27;
+  --hero-bg: radial-gradient(1000px 420px at 70% 40%, rgba(64, 192, 87, .10), transparent 70%), #0b1410;
+  --hero-text: #e6f4ea;
+  --hero-muted: rgba(200, 240, 210, .72);
+  --track-color: rgba(105, 219, 124, .75);   /* phosphor green */
+  --track-color-2: rgba(255, 169, 77, .65);
+
+  --footer-bg: #1f2b27;
+  --footer-text: rgba(230, 240, 234, .8);
+
+  --radius: 3px;
+  --radius-sm: 2px;
+  --shadow: 3px 3px 0 rgba(31, 43, 39, .12);
+  --shadow-hover: 6px 6px 0 rgba(31, 43, 39, .18);
+  --maxw: 1180px;
+  --ph-sat: 30%;
+  --ph-light: 28%;
+}
+
+/* graph paper on the page */
+body {
+  background-color: var(--c-bg);
+  background-image:
+    linear-gradient(rgba(31,43,39,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31,43,39,.06) 1px, transparent 1px),
+    linear-gradient(rgba(31,43,39,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31,43,39,.03) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+.section--alt { background: rgba(233, 237, 231, .85); }
+.page-head { background: transparent; border-bottom: 2px solid var(--c-primary); }
+.page-head::before { display: none; }
+.page-head__title::before { content: "// "; color: var(--c-accent); }
+.section__title { text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1.15rem, 2.6vw, 1.5rem); }
+.section__title::after { width: 64px; height: 4px; background: repeating-linear-gradient(45deg, var(--c-accent) 0 8px, #1f2b27 8px 16px); }
+
+/* oscilloscope screen */
+.hero { border-bottom: 4px solid var(--c-accent); }
+.hero::after { opacity: .22; background-size: 40px 40px;
+  background-image: linear-gradient(rgba(105,219,124,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(105,219,124,.5) 1px, transparent 1px); }
+.hero--image { background: linear-gradient(100deg, rgba(8,18,14,.95) 0%, rgba(8,18,14,.85) 50%, rgba(8,18,14,.6) 100%), var(--hero-img) center/cover no-repeat; }
+.hero__title { font-weight: 700; letter-spacing: -.01em; }
+.hero__short { color: #69db7c; text-shadow: 0 0 10px rgba(105,219,124,.6); }
+
+/* technical-drawing cards */
+.card, .news-item, .side-box, .info-box, .contact__card, .direction, .pub, .partner {
+  border: 1.5px solid var(--c-primary); border-radius: var(--radius); }
+.card:hover, .news-item:hover { border-color: var(--c-accent); }
+.card__title, .news-item__title, .detail__title, .profile__name { font-family: var(--font-head); letter-spacing: -.01em; }
+.card--person .card__title { font-family: var(--font-head); font-size: .95rem; }
+.acronym, .badge { border-radius: 2px; }
+.badge { font-family: var(--font-mono); }
+.info-box { border-left-width: 6px; border-left-color: var(--c-accent); }
+.focus { background: #1f2b27; border-bottom: 2px solid var(--c-accent); }
+.numbers { background: #0b1410; }
+.number__value { font-family: var(--font-mono); color: #69db7c; text-shadow: 0 0 12px rgba(105,219,124,.5); }
+.btn--primary { background: var(--c-accent); border-color: var(--c-accent); }
+.chip.is-active { background: var(--c-accent); border-color: var(--c-accent); color: #fff; }
+.nav__link.is-active { color: var(--c-accent); }
+.modal__panel { border: 2px solid var(--c-primary); border-radius: 4px; }
+.site-footer { border-top: 4px solid var(--c-accent); }

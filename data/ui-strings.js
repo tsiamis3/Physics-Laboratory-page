@@ -7,6 +7,7 @@ window.LAB = window.LAB || {};
 LAB.strings = {
   "lang.switch":        { en: "Ελληνικά", el: "English" },
   "lang.switchShort":   { en: "EL", el: "EN" },
+  "theme":              { en: "Theme", el: "Θέμα" },
   "menu":               { en: "Menu", el: "Μενού" },
   "close":              { en: "Close", el: "Κλείσιμο" },
   "all":                { en: "All", el: "Όλα" },

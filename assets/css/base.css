@@ -503,3 +503,25 @@ html:not(.is-ready) .reveal { opacity: 1; transform: none; }
 .pub__doi { font: .8rem var(--font-mono); }
 /* 9 menu items: tighter spacing on mid-size screens */
 @media (max-width: 1350px) and (min-width: 1101px) { .nav__link { padding: 8px 8px; font-size: .9rem; } .nav__link::after { left: 8px; right: 8px; } .brand__name { max-width: 22ch; } }
+
+/* ---------- theme switcher ---------- */
+.theme-switch { position: relative; margin-left: 6px; }
+.theme-switch__btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border-radius: 999px; cursor: pointer;
+  font: 600 .8rem/1 var(--font-body); color: var(--header-text); background: transparent; border: 1px solid var(--c-border); transition: background .2s, border-color .2s; }
+.theme-switch__btn:hover { border-color: var(--c-accent); background: var(--c-accent-soft); }
+.theme-switch__icon { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#12325c 0 25%, #e8590c 0 50%, #8b5a2b 0 75%, #0f8b8d 0); }
+.theme-switch__label { display: none; }
+.theme-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 230px; padding: 6px;
+  background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius); box-shadow: var(--shadow-hover); }
+.theme-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--c-text); font: 500 .9rem var(--font-body); text-align: left; cursor: pointer; }
+.theme-menu button:hover { background: var(--c-accent-soft); }
+.theme-menu button.is-active { font-weight: 700; }
+.theme-menu button.is-active::after { content: "✓"; margin-left: auto; color: var(--c-accent); }
+.theme-menu__swatch { width: 16px; height: 16px; border-radius: 4px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+@media (max-width: 1100px) {
+  .theme-switch { margin: 10px 0 0; align-self: flex-start; }
+  .theme-switch__btn { color: var(--c-text); }
+  .theme-switch__label { display: inline; }
+  .theme-menu { position: static; margin-top: 8px; box-shadow: none; }
+}

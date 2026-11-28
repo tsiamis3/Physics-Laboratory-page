@@ -292,7 +292,7 @@
       }
       this.tracks = this.tracks.filter((t) => t.life > 0 && Math.hypot(t.vx, t.vy) > 0.15 && t.x > -50 && t.x < this.w + 50 && t.y > -50 && t.y < this.h + 50);
     }
-    loop() { if (!this.running) return; this.step(); requestAnimationFrame(() => this.loop()); }
+    loop() { if (!this.running) return; if (!this.canvas.isConnected) { this.running = false; return; } this.step(); requestAnimationFrame(() => this.loop()); }
     start() { if (!this.running) { this.running = true; this.loop(); } }
     stop() { this.running = false; }
   }
@@ -712,8 +712,12 @@
           <div class="section__headrow"><h2 class="section__title reveal">${esc(i.t("home.news"))}</h2>
             <a class="more-link reveal" href="news.html">${esc(i.t("viewAll"))} →</a></div>
           <div class="news-list">${news.map((n, k) => C.news.card(n, k)).join("")}</div></div></section>` : ""}`;
+      // particle tracks: only if the active theme does not set  --hero-tracks: off
       const cv = this.main.querySelector(".hero__canvas");
-      if (cv) new TrackCanvas(cv);
+      if (cv) this.site.themeReady.then(() => {
+        const off = getComputedStyle(document.documentElement).getPropertyValue("--hero-tracks").trim() === "off";
+        if (cv.isConnected && !off) new TrackCanvas(cv);
+      });
     }
   }
 
@@ -876,6 +880,17 @@
    * ================================================================= */
   class Layout {
     constructor(site) { this.site = site; this.i = site.i18n; }
+    /** Theme picker (list of themes in data/site.js → themes; hide with showThemeSwitcher: false) */
+    themeSwitch() {
+      const list = SITE.themes || [];
+      if (SITE.showThemeSwitcher === false || list.length < 2) return "";
+      const cur = this.site.theme;
+      return `<div class="theme-switch">
+        <button class="theme-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" title="${esc(this.i.t("theme"))}">
+          <span class="theme-switch__icon" aria-hidden="true"></span><span class="theme-switch__label">${esc(this.i.t("theme"))}</span></button>
+        <div class="theme-menu" hidden>${list.map((t) => `<button type="button" data-theme-id="${esc(t.id)}" class="${t.id === cur ? "is-active" : ""}">
+          <span class="theme-menu__swatch" style="background:${esc(t.swatch || "#888")}"></span>${esc(this.i.pick(t.label))}</button>`).join("")}</div></div>`;
+    }
     render() {
       const i = this.i, page = this.site.pageId;
       const activeId = { member: "members", "research-area": "research", project: "projects", post: "news", facility: "facilities" }[page] || page;
@@ -888,8 +903,16 @@
           <nav class="nav" id="main-nav">
             ${(SITE.nav || []).map((n) => `<a href="${esc(n.href)}" class="nav__link${n.id === activeId ? " is-active" : ""}"${n.id === activeId ? ' aria-current="page"' : ""}>${esc(i.pick(n.label))}</a>`).join("")}
             <button class="lang-switch" type="button" title="${esc(i.t("lang.switch"))}"><span class="lang-switch__icon" aria-hidden="true"></span>${esc(i.t("lang.switchShort"))}</button>
+            ${this.themeSwitch()}
           </nav></div>`;
       header.querySelector(".lang-switch").addEventListener("click", () => i.toggle());
+      const ts = header.querySelector(".theme-switch");
+      if (ts) {
+        const btn = ts.querySelector(".theme-switch__btn"), menu = ts.querySelector(".theme-menu");
+        btn.addEventListener("click", (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", !menu.hidden); });
+        menu.querySelectorAll("[data-theme-id]").forEach((b) => b.addEventListener("click", () => this.site.setTheme(b.dataset.themeId)));
+        if (!this.docBound) { this.docBound = true; document.addEventListener("click", (e) => { const m = document.querySelector(".theme-menu"); if (m && !e.target.closest(".theme-switch")) m.hidden = true; }); }
+      }
       const toggle = header.querySelector(".nav-toggle");
       toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", header.classList.toggle("nav-open")));
       if (!this.bound) {
@@ -988,15 +1011,33 @@
       };
       this.page = (pages[this.pageId] || pages.home)();
     }
+    /** Theme order of priority: ?theme=…  >  the visitor's last choice  >  theme in data/site.js */
     applyTheme() {
+      const ok = (t) => t && /^[\w-]+$/.test(t) && (!(SITE.themes || []).length || SITE.themes.some((x) => x.id === t));
       const q = new URLSearchParams(location.search).get("theme");
-      const theme = (q && /^[\w-]+$/.test(q) ? q : null) || SITE.theme || "scientific";
-      const link = document.getElementById("theme-css");
-      if (link) {
-        const ver = link.getAttribute("href").split("?")[1] || "";
-        if (!link.getAttribute("href").includes(`/${theme}.css`)) link.href = `assets/css/themes/${theme}.css${ver ? "?" + ver : ""}`;
-      }
+      let saved = null; try { saved = localStorage.getItem("lab-theme"); } catch (e) { /* no storage */ }
+      const theme = (ok(q) && q) || (ok(saved) && saved) || SITE.theme || "scientific";
+      this.themeReady = this.loadTheme(theme);
+    }
+    loadTheme(theme) {
+      this.theme = theme;
       document.documentElement.dataset.theme = theme;
+      const link = document.getElementById("theme-css");
+      if (!link) return Promise.resolve();
+      const ver = link.getAttribute("href").split("?")[1] || "";
+      const href = `assets/css/themes/${theme}.css${ver ? "?" + ver : ""}`;
+      if (link.getAttribute("href") === href && link.sheet) return Promise.resolve();
+      return new Promise((res) => {
+        const done = () => res(); link.addEventListener("load", done, { once: true }); link.addEventListener("error", done, { once: true });
+        if (link.getAttribute("href") !== href) link.setAttribute("href", href);;
+        setTimeout(done, 3000);
+      });
+    }
+    setTheme(theme) {
+      try { localStorage.setItem("lab-theme", theme); } catch (e) { /* ignore */ }
+      const u = new URL(location.href); if (u.searchParams.has("theme")) { u.searchParams.delete("theme"); history.replaceState(null, "", u); }
+      this.themeReady = this.loadTheme(theme);
+      this.themeReady.then(() => this.renderAll());
     }
     /** Pop-up preview for "<collection>:<id>" */
     openPreview(key, id) {

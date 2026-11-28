@@ -83,8 +83,12 @@ Long texts accept simple HTML: `<p>`, `<strong>`, `<em>`, `<ul><li>`, `<a href="
 
 ## 4. Other things
 
-* **Theme:** `theme: "scientific"` in `data/site.js`. Preview another theme with `?theme=dark-lab`.
-  New theme = copy a file in `assets/css/themes/`, change the colours, put its name in `site.js`.
+* **Themes:** the 🎨 button in the menu switches theme (remembered per browser). Available:
+  `scientific` (default), `scientific-static` (same, no particle animation), `lab`, `tavern`, `dark-lab`.
+  Default theme and the list in the button: `theme` / `themes` in `data/site.js`
+  (`showThemeSwitcher: false` hides the button). Direct link: `?theme=tavern`.
+  New theme = copy a file in `assets/css/themes/`, change it, add it to `themes` in `site.js`.
+  A theme can turn off the header animation with `:root { --hero-tracks: off; }`.
 * **Language:** the EL/EN button in the header (remembered per browser). Direct link: `?lang=el`.
 * **Hide without deleting:** add `hidden: true` to any entry.
 * **Order:** add `order: 1, 2, …` to any entry (smaller first).

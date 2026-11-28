@@ -12,9 +12,18 @@ window.LAB = window.LAB || {};
 
 LAB.site = {
   /* ---------- Look ---------- */
-  /* Theme = a file in assets/css/themes/ (without .css): "scientific" or "dark-lab".
-   * Preview another theme without editing: add ?theme=dark-lab to the address. */
+  /* Default theme = a file in assets/css/themes/ (without .css).
+   * Visitors can switch with the 🎨 button in the menu (their choice is remembered).
+   * Direct link to a theme: add ?theme=tavern to the address. */
   theme: "scientific",
+  showThemeSwitcher: true,           // false = hide the theme button
+  themes: [                          // themes offered in the button (id = file name)
+    { id: "scientific",        swatch: "#12325c", label: { en: "Scientific",        el: "Επιστημονικό" } },
+    { id: "scientific-static", swatch: "#0f8b8d", label: { en: "Scientific (still)", el: "Επιστημονικό (χωρίς κίνηση)" } },
+    { id: "lab",               swatch: "#e8590c", label: { en: "Laboratory",        el: "Εργαστήριο" } },
+    { id: "tavern",            swatch: "#8b5a2b", label: { en: "Tavern",            el: "Ταβέρνα" } },
+    { id: "dark-lab",          swatch: "#f2b33d", label: { en: "Dark",              el: "Σκούρο" } }
+  ],
 
   /* ---------- Languages ---------- */
   defaultLang: "en",
