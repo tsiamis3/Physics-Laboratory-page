@@ -555,6 +555,48 @@
     }
   }
 
+  /* ---------------- FACILITIES ---------------- */
+  class Facilities extends Collection {
+    static key = "facilities";
+    get detailPage() { return "facility.html"; }
+    get listPage() { return "facilities.html"; }
+    get listTitleKey() { return "facilities.title"; }
+    banner(f, ratio = "16/9", cls = "") { return this.ui.media(f.image, this.title(f), { ratio, position: f.imagePosition, fit: f.imageFit, fallback: Art.pattern(f.id), cls }); }
+    card(f, k) {
+      return this.cardLink(f, k, `${this.banner(f)}
+        <div class="card__body"><h3 class="card__title">${esc(this.title(f))}</h3>
+          ${f.location ? `<p class="card__meta">${esc(this.i.pick(f.location))}</p>` : ""}
+          ${f.summary ? `<p class="card__text">${esc(this.i.pick(f.summary))}</p>` : ""}
+          <span class="card__more">${esc(this.i.t("readMore"))} →</span></div>`);
+    }
+    preview(f) {
+      const i = this.i;
+      return `<div class="preview">${this.banner(f, "21/9", "preview__banner")}
+        <div class="preview__main"><h2 class="detail__title">${esc(this.title(f))}</h2>
+          ${f.location ? `<p class="detail__sub">${esc(i.pick(f.location))}</p>` : ""}
+          <p class="preview__text">${esc(i.pick(f.summary) || clip(plain(i.pick(f.description)), 300))}</p>
+          ${this.previewFooter(f)}</div></div>`;
+    }
+    full(f) {
+      const i = this.i, ui = this.ui, people = this.membersOf(f.people), research = this.researchOf(f.research);
+      return `<div class="container detail-page">
+        ${this.banner(f, "21/9", "detail-page__banner reveal")}
+        <div class="detail-page__grid">
+          <article class="detail-page__main">
+            <div class="prose reveal">${i.pick(f.description) || `<p>${esc(i.pick(f.summary))}</p>`}</div>
+            ${f.equipment && f.equipment.length ? `<section class="reveal">${ui.h(i.t("facilities.equipment"))}<ul class="prose">${f.equipment.map((e) => `<li>${esc(i.pick(e))}</li>`).join("")}</ul></section>` : ""}
+            ${f.gallery && f.gallery.length ? `<section class="reveal">${ui.h(i.t("gallery"))}${ui.gallery(f.gallery, "f-" + f.id)}</section>` : ""}
+            ${f.links && f.links.length ? `<section class="reveal">${ui.h(i.t("links"))}${ui.links(f.links)}</section>` : ""}
+          </article>
+          <aside class="detail-page__side">
+            ${f.location ? `<section class="side-box reveal">${ui.facts([[i.t("facilities.location"), esc(i.pick(f.location))]])}</section>` : ""}
+            ${people.length ? `<section class="side-box reveal">${ui.h(i.t("facilities.contact"))}${this.peopleMini(people)}</section>` : ""}
+            ${research.length ? `<section class="side-box reveal">${ui.h(i.t("projects.research"))}${this.researchChips(research)}</section>` : ""}
+          </aside>
+        </div></div>`;
+    }
+  }
+
   /* ---------------- NEWS ---------------- */
   class News extends Collection {
     static key = "news";
@@ -767,6 +809,45 @@
     }
   }
 
+  /* ---------- PUBLICATIONS page (publications.html) ---------- */
+  class PublicationsPage extends Page {
+    constructor(site) { super(site); this.year = "all"; this.query = ""; }
+    items() {
+      return (Array.isArray(LAB.publications) ? LAB.publications : []).filter((p) => p && !p.hidden)
+        .slice().sort((a, b) => (+b.year || 0) - (+a.year || 0));
+    }
+    entry(p) {
+      const i = this.i, url = p.url || (p.doi ? `https://doi.org/${p.doi}` : "");
+      const title = esc(i.pick(p.title));
+      return `<li class="pub reveal">
+        <span class="pub__title">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${title}</a>` : title}</span>
+        ${p.authors ? `<span class="pub__authors">${esc(p.authors)}</span>` : ""}
+        <span class="pub__venue">${[p.journal, p.volume, p.pages].filter(Boolean).map(esc).join(", ")}${p.year ? ` (${esc(p.year)})` : ""}</span>
+        ${p.doi ? `<span class="pub__doi">DOI: <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.doi)}</a></span>` : ""}
+      </li>`;
+    }
+    render() {
+      const i = this.i, ui = this.ui, all = this.items();
+      this.setTitle(i.t("publications.title"));
+      const years = [...new Set(all.map((p) => String(p.year || "")).filter(Boolean))];
+      const q = this.query.toLowerCase();
+      const shown = all.filter((p) => (this.year === "all" || String(p.year) === this.year) &&
+        (!q || [i.pick(p.title), p.authors, p.journal, p.doi].join(" ").toLowerCase().includes(q)));
+      const byYear = {};
+      shown.forEach((p) => (byYear[p.year || "—"] = byYear[p.year || "—"] || []).push(p));
+      const body = shown.length ? Object.keys(byYear).sort((a, b) => b.localeCompare(a)).map((y) =>
+        `<div class="group"><h2 class="group__title reveal">${esc(y)}</h2><ol class="pubs">${byYear[y].map((p) => this.entry(p)).join("")}</ol></div>`).join("") : ui.empty();
+      this.main.innerHTML = ui.pageHead(i.t("publications.title"), i.t("publications.lead")) + `
+        <section class="section section--tight"><div class="container container--narrow">
+          ${all.length > 3 ? `<input class="search" type="search" placeholder="${esc(i.t("publications.search"))}" value="${esc(this.query)}">` : ""}
+          ${ui.filterBar(years.map((y) => ({ id: y, label: y, count: all.filter((p) => String(p.year) === y).length })), this.year)}
+          <div class="pubs-body">${body}</div></div></section>`;
+      this.main.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => { this.year = b.dataset.filter; this.render(); this.site.reveal.scan(this.main); }));
+      const s = this.main.querySelector(".search");
+      if (s) s.addEventListener("input", () => { this.query = s.value; const pos = s.selectionStart; this.render(); this.site.reveal.scan(this.main); const n = this.main.querySelector(".search"); n.focus(); n.setSelectionRange(pos, pos); });
+    }
+  }
+
   /* ---------- DETAIL page (member.html?id=…, research-area.html?id=…, …) ---------- */
   class DetailPage extends Page {
     constructor(site, col) { super(site); this.col = col; this.id = new URLSearchParams(location.search).get("id"); }
@@ -797,7 +878,7 @@
     constructor(site) { this.site = site; this.i = site.i18n; }
     render() {
       const i = this.i, page = this.site.pageId;
-      const activeId = { member: "members", "research-area": "research", project: "projects", post: "news" }[page] || page;
+      const activeId = { member: "members", "research-area": "research", project: "projects", post: "news", facility: "facilities" }[page] || page;
       const header = document.getElementById("site-header");
       header.className = "site-header";
       header.innerHTML = `<div class="container site-header__inner">
@@ -840,10 +921,10 @@
   class Checker {
     static run() {
       const errors = (window.LAB_ERRORS || []).slice(), warn = [];
-      const need = { site: "data/site.js", strings: "data/ui-strings.js", members: "data/members.js", research: "data/research.js", projects: "data/projects.js", news: "data/news.js" };
+      const need = { site: "data/site.js", strings: "data/ui-strings.js", members: "data/members.js", research: "data/research.js", projects: "data/projects.js", news: "data/news.js", facilities: "data/facilities.js", publications: "data/publications.js" };
       for (const [k, f] of Object.entries(need)) if (!LAB[k]) errors.push(`${f}: not loaded (missing file or an error in it).`);
       const ids = (k) => new Set((LAB[k] || []).map((x) => x && x.id));
-      for (const k of ["members", "research", "projects", "news"]) {
+      for (const k of ["members", "research", "projects", "news", "facilities"]) {
         const seen = new Set();
         (LAB[k] || []).forEach((x, n) => {
           if (!x || !x.id) return warn.push(`data/${k}.js: entry #${n + 1} has no id.`);
@@ -894,14 +975,16 @@
       this.lightbox = new Lightbox();
       this.reveal = new Reveal();
       this.layout = new Layout(this);
-      this.col = { members: new Members(this), research: new Research(this), projects: new Projects(this), news: new News(this) };
+      this.col = { members: new Members(this), research: new Research(this), projects: new Projects(this), news: new News(this), facilities: new Facilities(this) };
       const C = this.col;
       const pages = {
         home: () => new HomePage(this), about: () => new AboutPage(this), contact: () => new ContactPage(this),
         members: () => new ListPage(this, C.members), research: () => new ListPage(this, C.research),
         projects: () => new ListPage(this, C.projects), news: () => new ListPage(this, C.news),
         member: () => new DetailPage(this, C.members), "research-area": () => new DetailPage(this, C.research),
-        project: () => new DetailPage(this, C.projects), post: () => new DetailPage(this, C.news)
+        project: () => new DetailPage(this, C.projects), post: () => new DetailPage(this, C.news),
+        facilities: () => new ListPage(this, C.facilities), facility: () => new DetailPage(this, C.facilities),
+        publications: () => new PublicationsPage(this)
       };
       this.page = (pages[this.pageId] || pages.home)();
     }
@@ -924,7 +1007,7 @@
       return true;
     }
     openFromHash() {
-      const m = location.hash.match(/^#(members|research|projects|news)\/(.+)$/);
+      const m = location.hash.match(/^#(members|research|projects|news|facilities)\/(.+)$/);
       if (m) this.openPreview(m[1], decodeURIComponent(m[2]));
     }
     renderAll() {

@@ -490,3 +490,16 @@ html:not(.is-ready) .reveal { opacity: 1; transform: none; }
 .data-banner--warn { background: #fff4d6; color: #5c4400; border-bottom: 1px solid #f2d27a; }
 .data-banner--ok { background: #e6f6ec; color: #145c32; }
 @media (max-width: 900px) { .detail-page__side--first { order: -1; } }
+
+/* publications */
+.search { width: 100%; padding: 11px 14px; margin-bottom: 16px; border: 1px solid var(--c-border); border-radius: var(--radius-sm); font: inherit; background: var(--c-surface); color: var(--c-text); }
+.search:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; }
+.pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pub { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; background: var(--c-surface); border: 1px solid var(--c-border); border-left: 3px solid var(--c-accent); border-radius: var(--radius-sm); }
+.pub__title { font-weight: 600; }
+.pub__title a { color: var(--c-primary); }
+.pub__authors { color: var(--c-muted); font-size: .92rem; }
+.pub__venue { font-style: italic; font-size: .92rem; }
+.pub__doi { font: .8rem var(--font-mono); }
+/* 9 menu items: tighter spacing on mid-size screens */
+@media (max-width: 1350px) and (min-width: 1101px) { .nav__link { padding: 8px 8px; font-size: .9rem; } .nav__link::after { left: 8px; right: 8px; } .brand__name { max-width: 22ch; } }

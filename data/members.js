@@ -43,7 +43,7 @@ LAB.members = [
     id: "dimitrios-sampsonidis",
     name: { en: "Dimitrios Sampsonidis", el: "Δημήτριος Σαμψωνίδης" },
     group: "faculty",
-    position: { en: "Professor", el: "Καθηγητής" },
+    position: { en: "Professor, Director", el: "Καθηγητής, Διευθυντής" },
     photo: "images/members/dimitrios-sampsonidis.jpg",
     email: "sampson@physics.auth.gr",
     cv: "https://www.physics.auth.gr/uploads/person/translation/cv/217/CV-Sampsonidis.pdf",
@@ -63,7 +63,7 @@ LAB.members = [
     id: "konstantinos-kordas",
     name: { en: "Konstantinos Kordas", el: "Κωνσταντίνος Κορδάς" },
     group: "faculty",
-    position: { en: "Associate Professor", el: "Αναπληρωτής Καθηγητής" },
+    position: { en: "Professor", el: "Καθηγητής" },
     photo: "images/members/konstantinos-kordas.jpg",
     email: "kostas.kordas@cern.ch",
     cv: "https://www.physics.auth.gr/wp-content/uploads/2026/05/Kordas_shortCV_2026_gr.pdf",
@@ -83,7 +83,9 @@ LAB.members = [
   {
     id: "yannis-papaphilippou",
     name: { en: "Yannis Papaphilippou", el: "Γιάννης Παπαφιλίππου" },
+    position: { en: "Professor & CERN", el: "Καθηγητής & CERN" },
     group: "faculty",
+    photo: "images/members/yannis-papaphilippou.jpg",
     email: "",
     cv: "",
     order: 5
@@ -99,7 +101,9 @@ LAB.members = [
   {
     id: "spyros-tzamarias",
     name: { en: "Spyros Tzamarias", el: "Σπύρος Τζαμαρίας" },
+    position: { en: "Professor Emeritus", el: "Ομότιμος Καθηγητής" },
     group: "faculty",
+    photo: "images/members/spyros-tzamarias.jpg",
     email: "",
     cv: "",
     order: 8
@@ -107,6 +111,7 @@ LAB.members = [
   {
     id: "spyros-kompogiannis",
     name: { en: "Spyros Kompogiannis", el: "Σπύρος Κομπογιάννης" },
+    position: { en: "Engineer, EEDIP", el: "Μηχανικός, ΕΕΔΙΠ" },
     group: "faculty",
     email: "",
     cv: "",
@@ -131,6 +136,7 @@ LAB.members = [
     name: { en: "Dr. Fanouria Antoniou", el: "Δρ. Φανούρια Αντωνίου" },
     group: "researchers",
     position: { en: "Postdoctoral Researcher", el: "Μεταδιδακτορική Ερευνήτρια" },
+    photo: "images/members/fanouria-antoniou.jpg",
     email: "",
     cv: "",
     order: 1

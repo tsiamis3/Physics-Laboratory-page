@@ -298,12 +298,13 @@ LAB.site = {
 
   /* Main menu. "id" = the data-page of each .html file */
   nav: [
-    { id: "home",     href: "index.html",    label: { en: "Home",           el: "Αρχική" } },
-    { id: "about",    href: "about.html",    label: { en: "About",          el: "Το Εργαστήριο" } },
-    { id: "members",  href: "members.html",  label: { en: "Members",        el: "Μέλη" } },
-    { id: "research", href: "research.html", label: { en: "Research Areas", el: "Ερευνητικά Πεδία" } },
-    { id: "projects", href: "projects.html", label: { en: "Projects",       el: "Έργα" } },
-    { id: "news",     href: "news.html",     label: { en: "News",           el: "Νέα" } },
-    { id: "contact",  href: "contact.html",  label: { en: "Contact",        el: "Επικοινωνία" } }
-  ]
-};
+    { id: "home",         href: "index.html",        label: { en: "Home",         el: "Αρχική" } },
+    { id: "about",        href: "about.html",        label: { en: "About",        el: "Το Εργαστήριο" } },
+    { id: "research",     href: "research.html",     label: { en: "Research",     el: "Έρευνα" } },
+    { id: "facilities",   href: "facilities.html",   label: { en: "Facilities",   el: "Υποδομές" } },
+    { id: "projects",     href: "projects.html",     label: { en: "Projects",     el: "Έργα" } },
+    { id: "members",      href: "members.html",      label: { en: "People",       el: "Άτομα" } },
+    { id: "publications", href: "publications.html", label: { en: "Publications", el: "Δημοσιεύσεις" } },
+    { id: "news",         href: "news.html",         label: { en: "News",         el: "Νέα" } },
+    { id: "contact",      href: "contact.html",      label: { en: "Contact",      el: "Επικοινωνία" } }
+  ]};
