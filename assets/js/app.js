@@ -121,9 +121,13 @@
     constructor(i18n) { this.i = i18n; }
     /** Image box that keeps its ratio on every screen; photo is cropped (or contained for logos) */
     media(src, alt, { ratio = "16/9", position, fit, fallback = "", cls = "" } = {}) {
+      // fit: "contain" = logo on white with margins, "whole" = whole photo over a blurred copy of itself
+      const whole = fit === "whole" && src;
       const style = `--ratio:${ratio};${position ? `--pos:${position};` : ""}`;
-      const img = src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${fit === "contain" ? ' class="is-contain"' : ""} onerror="this.remove()">` : "";
-      return `<div class="media ${fit === "contain" ? "media--contain " : ""}${cls}" style="${style}">${img}${fallback}</div>`;
+      const imgCls = fit === "contain" ? ' class="is-contain"' : whole ? ' class="is-whole"' : "";
+      const img = src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${imgCls} onerror="this.remove()">` : "";
+      const backdrop = whole ? `<span class="media__backdrop" style="background-image:url('${esc(src)}')" aria-hidden="true"></span>` : "";
+      return `<div class="media ${fit === "contain" ? "media--contain " : ""}${cls}" style="${style}">${img}${backdrop}${fallback}</div>`;
     }
     btn(href, label, { primary = false, icon = "", external } = {}) {
       const ext = external ?? isExternal(href);

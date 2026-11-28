@@ -208,6 +208,9 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--c-primary); line-height
 .media--contain { background: #fff; }
 .media img.is-contain { object-fit: contain; padding: 8% 10%; background: #fff; }
 .card:hover .media img.is-contain { transform: scale(1.03); }
+/* imageFit: "whole" – the full picture is shown (no cropping), on a blurred copy of itself */
+.media img.is-whole { object-fit: contain; z-index: 2; }
+.media__backdrop { position: absolute; inset: -24px; z-index: 1; background: center / cover no-repeat; filter: blur(18px) brightness(.75); }
 
 .placeholder--avatar {
   display: grid; place-items: center;
