@@ -92,11 +92,6 @@ h1, h2, h3 { font-weight: 700; }
 .hero__title { font-weight: 400; letter-spacing: .02em; }
 .hero__inner { position: relative; padding-left: 26px; border-left: 1px solid var(--deco); }
 
-/* photographs as old prints */
-.media img { filter: grayscale(.85) sepia(.35) contrast(1.05); transition: filter .5s, transform .6s ease; }
-.card:hover .media img, .profile__photo img { filter: grayscale(.2) sepia(.15); }
-.media img.is-contain { filter: grayscale(.6) sepia(.2); }
-
 /* paper cards with a deco frame */
 .card, .news-item, .side-box, .info-box, .contact__card, .direction, .pub, .partner, .modal__panel {
   background: var(--c-surface); border: 1px solid var(--c-border); outline: 1px solid var(--c-border); outline-offset: 3px; }
