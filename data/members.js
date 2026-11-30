@@ -91,10 +91,11 @@ LAB.members = [
     order: 5
   },
   {
-    id: "eleni-vagena",
-    name: { en: "Eleni Vagena", el: "Ελένη Βαγενά" },
+    id: "nelli-vagena",
+    name: { en: "Nelli Vagena", el: "Νέλη Βαγενά" },
     group: "faculty",
     email: "",
+    photo:"images/members/Nelli_Vagena.jpg",
     cv: "",
     order: 6
   },
@@ -113,6 +114,7 @@ LAB.members = [
     name: { en: "Spyros Kompogiannis", el: "Σπύρος Κομπογιάννης" },
     position: { en: "Engineer, EEDIP", el: "Μηχανικός, ΕΕΔΙΠ" },
     group: "faculty",
+    photo: "images/members/Spyridon_Kompogiannis_photo.jpg",
     email: "",
     cv: "",
     order: 9
