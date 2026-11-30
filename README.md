@@ -83,12 +83,7 @@ Long texts accept simple HTML: `<p>`, `<strong>`, `<em>`, `<ul><li>`, `<a href="
 
 ## 4. Other things
 
-* **Themes:** default is `theme` in `data/site.js` (now `scientific-static`). Other themes open only by link:
-  `?theme=scientific` (with particle animation), `?theme=lab`, `?theme=tavern`, `?theme=quantum1920`, `?theme=dark-lab`.
-  The browser remembers a theme link; `?theme=scientific-static` returns to the default.
-  `showThemeSwitcher: true` in `site.js` brings back a theme button in the menu.
-  New theme = copy a file in `assets/css/themes/`, change it, add its id to `themes` in `site.js`.
-  A theme turns off the header animation with `:root { --hero-tracks: off; }`.
+* **Colours / look:** `assets/css/themes/scientific.css` (the only theme; colours in the `:root { ... }` block at the top).
 * **Language:** the EL/EN button in the header (remembered per browser). Direct link: `?lang=el`.
 * **Hide without deleting:** add `hidden: true` to any entry.
 * **Order:** add `order: 1, 2, …` to any entry (smaller first).

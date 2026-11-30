@@ -1,6 +1,6 @@
 /* =====================================================================
  *  THEME: scientific  (default)
- *  Clean, academic look: white paper, deep navy, teal accent.
+ *  LAPI five-colour palette: navy, blue, pale blue, white and charcoal.
  *  ---------------------------------------------------------------------
  *  A theme only sets the variables below. To make a new theme:
  *  copy this file, rename it (e.g. themes/my-theme.css), change values,
@@ -15,45 +15,91 @@
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 
   /* Colours */
-  --c-bg: #ffffff;
-  --c-bg-alt: #f4f6f9;
-  --c-surface: #ffffff;
-  --c-text: #1b2433;
-  --c-muted: #5d6878;
-  --c-border: #dfe4eb;
-  --c-primary: #12325c;        /* navy: headings, header */
-  --c-primary-contrast: #ffffff;
-  --c-accent: #0f8b8d;         /* teal: links, highlights */
-  --c-accent-soft: #e3f4f4;
+  --c-bg: #FFFFFF;
+  --c-bg-alt: #EAF2F8;
+  --c-surface: #FFFFFF;
+  --c-text: #263238;
+  --c-muted: #263238;
+  --c-border: #EAF2F8;
+  --c-primary: #102D4E;        /* navy: headings, header */
+  --c-primary-contrast: #FFFFFF;
+  --c-accent: #245F96;         /* teal: links, highlights */
+  --c-accent-soft: #EAF2F8;
 
   /* Status / badge colours */
-  --c-ongoing: #1e7f4f;
-  --c-completed: #6b7280;
-  --c-announcement: #b45309;
-  --c-event: #6d28d9;
-  --c-position: #be123c;
+  --c-ongoing: #245F96;
+  --c-completed: #263238;
+  --c-announcement: #102D4E;
+  --c-event: #245F96;
+  --c-position: #102D4E;
 
   /* Header & home hero */
-  --header-bg: rgba(255, 255, 255, 0.92);
-  --header-text: var(--c-primary);
-  --hero-bg: radial-gradient(1200px 500px at 85% 20%, #1d4f8a 0%, transparent 60%),
-             linear-gradient(135deg, #0b1f3a 0%, #12325c 55%, #0e4a5c 100%);
-  --hero-text: #ffffff;
-  --hero-muted: rgba(255, 255, 255, 0.78);
-  --track-color: rgba(120, 200, 255, 0.55);
-  --track-color-2: rgba(255, 196, 120, 0.55);
+  --header-bg: #FFFFFF;
+  --header-text: #102D4E;
+  --hero-bg: #102D4E;
+  --hero-text: #FFFFFF;
+  --hero-muted: #EAF2F8;
+  --track-color: #245F96;
+  --track-color-2: #245F96;
 
-  --footer-bg: #0b1f3a;
-  --footer-text: rgba(255, 255, 255, 0.82);
+  --footer-bg: #102D4E;
+  --footer-text: #FFFFFF;
 
   /* Shape */
   --radius: 10px;
   --radius-sm: 6px;
-  --shadow: 0 1px 2px rgba(16, 32, 64, 0.06), 0 4px 14px rgba(16, 32, 64, 0.06);
-  --shadow-hover: 0 4px 10px rgba(16, 32, 64, 0.08), 0 18px 40px rgba(16, 32, 64, 0.14);
+  --shadow: 0 2px 12px rgb(16 45 78 / 8%);
+  --shadow-hover: 0 8px 24px rgb(16 45 78 / 14%);
   --maxw: 1180px;
 
   /* Placeholder graphics (used when no image is given) */
   --ph-sat: 45%;
   --ph-light: 30%;
+
+  --hero-tracks: off;          /* no particle animation */
+}
+
+/* LAPI five-colour theme with text over the homepage photograph. */
+:root { color-scheme: light; }
+.hero { background: #EAF2F8; color: #102D4E; padding: 72px 0; }
+.hero--image { background: linear-gradient(90deg, rgb(16 45 78 / 88%) 0%, rgb(16 45 78 / 65%) 46%, rgb(16 45 78 / 8%) 100%), var(--hero-img) center / cover no-repeat; min-height: 560px; padding: clamp(64px, 9vw, 120px) 0; color: #FFFFFF; }
+.hero--image::before { display: none; }
+.hero::after, .hero__canvas { display: none; }
+.hero--image .hero__inner { padding-right: clamp(16px, 4vw, 32px); position: relative; }
+.hero--image .hero__title { color: #FFFFFF; max-width: 22ch; font-size: clamp(2rem, 4.2vw, 3.4rem); }
+.hero--image .hero__short, .hero--image .hero__kicker { color: #EAF2F8; }
+.hero--image .hero__kicker, .hero--image .hero__tagline { max-width: 58ch; }
+.hero--image .hero__tagline { color: #FFFFFF; }
+.hero__title { color: #102D4E; font-size: clamp(2rem, 3.4vw, 3rem); max-width: 22ch; }
+.hero__short, .hero__kicker { color: #245F96; }
+.hero__tagline { color: #263238; }
+.hero .btn--ghost { background: #FFFFFF; color: #245F96; border-color: #245F96; }
+.hero .btn--ghost:hover { background: #102D4E; color: #FFFFFF; border-color: #102D4E; }
+.btn--primary:hover { background: #102D4E; border-color: #102D4E; filter: none; }
+.section__title::after { background: #245F96; }
+.focus { background: #102D4E; }
+.focus__title, .focus__arrow { color: #FFFFFF; }
+.focus__text, .number__label { color: #EAF2F8; }
+.numbers { background: #102D4E; }
+.number__value { color: #FFFFFF; }
+.site-header, .card, .news-item, .info-box { border-color: #EAF2F8; }
+.badge { background: #245F96; }
+.badge--completed { background: #263238; }
+.badge--announcement, .badge--position { background: #102D4E; }
+.badge--pinned { background: #EAF2F8; color: #102D4E; }
+.site-footer .muted { color: #EAF2F8; }
+.lightbox { background: rgb(16 45 78 / 96%); }
+.lightbox figcaption { color: #FFFFFF; }
+.modal__backdrop { background: rgb(16 45 78 / 65%); }
+.data-banner--error { background: #263238; color: #FFFFFF; }
+.data-banner--warn { background: #EAF2F8; color: #102D4E; border-color: #245F96; }
+.data-banner--ok { background: #EAF2F8; color: #102D4E; }
+.placeholder, .placeholder--pattern { background: #102D4E; }
+.placeholder::before, .placeholder::after { border-color: #245F96; }
+::selection { background: #245F96; color: #FFFFFF; }
+@media (max-width: 760px) {
+  .hero--image { padding: 54px 0; background-position: 60% center; }
+  .hero--image::before { display: none; }
+  .hero--image .hero__inner { padding-right: clamp(16px, 4vw, 32px); padding-top: 0; }
+  .hero__title { font-size: clamp(1.9rem, 6vw, 2.8rem); max-width: 26ch; }
 }

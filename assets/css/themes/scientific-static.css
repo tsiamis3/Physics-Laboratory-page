@@ -1,8 +1,0 @@
-/* =====================================================================
- *  THEME: scientific-static
- *  Exactly the "scientific" theme, without the moving particle tracks.
- * ===================================================================== */
-@import url("scientific.css?v=2");
-
-:root { --hero-tracks: off; }      /* engine reads this: no particle animation */
-.hero__canvas { display: none; }

@@ -1023,7 +1023,7 @@
       const q = new URLSearchParams(location.search).get("theme");
       let saved = null; try { saved = localStorage.getItem("lab-theme"); } catch (e) { /* no storage */ }
       if (ok(q)) { try { localStorage.setItem("lab-theme", q); } catch (e) { /* ignore */ } }   // a theme link is remembered
-      const theme = (ok(q) && q) || (ok(saved) && saved) || SITE.theme || "scientific-static";
+      const theme = (ok(q) && q) || (ok(saved) && saved) || SITE.theme || "scientific";
       this.themeReady = this.loadTheme(theme);
     }
     loadTheme(theme) {
