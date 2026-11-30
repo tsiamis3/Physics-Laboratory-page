@@ -91,8 +91,8 @@ LAB.members = [
     order: 5
   },
   {
-    id: "nelli-vagena",
-    name: { en: "Nelli Vagena", el: "Νέλη Βαγενά" },
+    id: "eleni-vagena",
+    name: { en: "Eleni Vagena", el: "Ελένη Βαγενά" },
     group: "faculty",
     email: "",
     photo:"images/members/Nelli_Vagena.jpg",
