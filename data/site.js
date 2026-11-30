@@ -123,7 +123,7 @@ LAB.site = {
     ],
     newsCount: 3,           // how many news items on the home page (if news is shown)
     /* Sections under "The lab in numbers" (true = show) */
-    show: { research: false, projects: false, partners: false, news: false }
+    show: { research: true, projects: true, partners: true, news: true }
   },
 
   /* ================= ABOUT ================= */
