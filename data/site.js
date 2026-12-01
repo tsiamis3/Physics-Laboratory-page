@@ -33,7 +33,7 @@ LAB.site = {
     en: "School of Physics · Aristotle University of Thessaloniki",
     el: "Τμήμα Φυσικής · Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης"
   },
-  logo: "images/site/logo.svg",          // the old logo is also available: images/site/lapi-logo.jpg
+  logo: "images/site/logo.svg?v=2",          // header + tab icon. Originals: images/site/lapi-symbol.svg, lapi-logo-full.svg (old: lapi-logo.jpg)
 
   /* ================= HOME ================= */
   home: {
