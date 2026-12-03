@@ -104,7 +104,7 @@ LAB.members = [
     name: { en: "Spyros Tzamarias", el: "Σπύρος Τζαμαρίας" },
     position: { en: "Professor Emeritus", el: "Ομότιμος Καθηγητής" },
     group: "faculty",
-    photo: "images/members/spyros-tzamarias.jpg",
+    photo: "images/members/spyros-tzamarias.jpg?v=2",
     email: "",
     cv: "",
     order: 8
