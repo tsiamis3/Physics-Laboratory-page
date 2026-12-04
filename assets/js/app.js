@@ -665,6 +665,36 @@
 
   /* ---------- HOME ---------- */
   class HomePage extends Page {
+    /* Hero: a carousel when SITE.home.heroImages has pictures, else the single heroImage */
+    heroOpen(H) {
+      const slides = (H.heroImages || []).filter((s) => s && s.src);
+      if (slides.length) {
+        this.slides = slides;
+        return `<section class="hero hero--image hero--slides">
+          <div class="hero__slides" aria-hidden="true">${slides.map((s, k) =>
+            `<div class="hero__slide${k ? "" : " is-active"}" data-bg="${esc(s.src)}" style="background-position:${esc(s.position || "center")};${k ? "" : `background-image:url('${esc(s.src)}')`}"></div>`).join("")}</div>
+          <div class="hero__shade" aria-hidden="true"></div>
+          ${slides.length > 1 ? `<div class="hero__dots">${slides.map((s, k) =>
+            `<button type="button" class="hero__dot${k ? "" : " is-active"}" data-slide="${k}" aria-label="${k + 1} / ${slides.length}"></button>`).join("")}</div>` : ""}`;
+      }
+      return `<section class="hero${H.heroImage ? " hero--image" : ""}"${H.heroImage ? ` style="--hero-img:url('${esc(new URL(H.heroImage, location.href).href)}')"` : ""}>`;
+    }
+    startSlides(H) {
+      const root = this.main.querySelector(".hero--slides");
+      if (!root || (this.slides || []).length < 2) return;
+      const slides = [...root.querySelectorAll(".hero__slide")], dots = [...root.querySelectorAll(".hero__dot")];
+      const load = (k) => { const el = slides[k]; if (el && !el.style.backgroundImage) el.style.backgroundImage = `url('${el.dataset.bg}')`; };
+      let cur = 0, timer = null;
+      const show = (k) => {
+        k = (k + slides.length) % slides.length; load(k); load(k + 1 < slides.length ? k + 1 : 0);
+        slides[cur].classList.remove("is-active"); dots[cur].classList.remove("is-active");
+        cur = k; slides[cur].classList.add("is-active"); dots[cur].classList.add("is-active");
+      };
+      const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const play = () => { clearInterval(timer); if (!still) timer = setInterval(() => show(cur + 1), H.heroInterval || 6000); };
+      dots.forEach((d) => d.addEventListener("click", () => { show(+d.dataset.slide); play(); }));
+      load(1); play();
+    }
     render() {
       const i = this.i, ui = this.ui, H = SITE.home || {}, C = this.site.col;
       this.setTitle("");
@@ -672,7 +702,7 @@
       const research = show.research ? C.research.items() : [], projects = show.projects ? C.projects.items() : [],
         news = show.news ? C.news.items().slice(0, H.newsCount ?? 3) : [];
       this.main.innerHTML = `
-        <section class="hero${H.heroImage ? " hero--image" : ""}"${H.heroImage ? ` style="--hero-img:url('${esc(new URL(H.heroImage, location.href).href)}')"` : ""}>
+        ${this.heroOpen(H)}
           <canvas class="hero__canvas" aria-hidden="true"></canvas>
           <div class="container hero__inner">
             <p class="hero__kicker reveal">${esc(i.pick(SITE.institution))}</p>
@@ -718,6 +748,7 @@
           <div class="section__headrow"><h2 class="section__title reveal">${esc(i.t("home.news"))}</h2>
             <a class="more-link reveal" href="news.html">${esc(i.t("viewAll"))} →</a></div>
           <div class="news-list">${news.map((n, k) => C.news.card(n, k)).join("")}</div></div></section>` : ""}`;
+      this.startSlides(H);
       // particle tracks: only if the active theme does not set  --hero-tracks: off
       const cv = this.main.querySelector(".hero__canvas");
       if (cv) this.site.themeReady.then(() => {
