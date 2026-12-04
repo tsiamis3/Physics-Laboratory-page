@@ -690,8 +690,8 @@
         slides[cur].classList.remove("is-active"); dots[cur].classList.remove("is-active");
         cur = k; slides[cur].classList.add("is-active"); dots[cur].classList.add("is-active");
       };
-      const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const play = () => { clearInterval(timer); if (!still) timer = setInterval(() => show(cur + 1), H.heroInterval || 6000); };
+      // always rotate (with "reduce motion" switched on in the OS the change is instant, without fade/zoom: see CSS)
+      const play = () => { clearInterval(timer); timer = setInterval(() => show(cur + 1), H.heroInterval || 6000); };
       dots.forEach((d) => d.addEventListener("click", () => { show(+d.dataset.slide); play(); }));
       load(1); play();
     }
