@@ -39,21 +39,22 @@ LAB.site = {
   home: {
     heroImage: "images/site/hero.jpg",     // null = no photo, only the animated tracks
     // Home carousel: the photos change every heroInterval ms (6000 = 6 s). To add one, put the file
-    // in images/hero/ and add a line. position = which part stays visible when cropped ("50% 30%" = centre, upper part).
+    // in images/hero/ and add a line. Each photo is shown whole, with blurred margins.
+    // To fill the frame instead (cropping), add  fit: "cover"  and optionally position: "50% 30%" (part that stays visible).
     // Leave the list empty  []  to go back to the single heroImage above.
     heroInterval: 6000,
     heroImages: [
-      { src: "images/hero/01-building.jpg",          position: "50% 40%" },
-      { src: "images/hero/02-accelerator.jpg",       position: "50% 50%" },
-      { src: "images/hero/03-team-2018.jpg",         position: "50% 45%" },
-      { src: "images/hero/04-cleanroom.jpg",         position: "50% 50%" },
-      { src: "images/hero/05-tomography-field.jpg",  position: "50% 55%" },
-      { src: "images/hero/06-tomography-tent.jpg",   position: "50% 50%" },
-      { src: "images/hero/07-rphi-detector.jpg",     position: "50% 55%" },
-      { src: "images/hero/08-rphi-boards.jpg",       position: "50% 50%" },
-      { src: "images/hero/09-lhc-tunnel.jpg",        position: "50% 45%" },
-      { src: "images/hero/10-cern-detector.jpg",     position: "50% 40%" },
-      { src: "images/hero/11-tomography-lab.jpg",    position: "50% 40%" }
+      { src: "images/hero/01-building.jpg" },
+      { src: "images/hero/02-accelerator.jpg" },
+      { src: "images/hero/03-team-2018.jpg" },
+      { src: "images/hero/04-cleanroom.jpg" },
+      { src: "images/hero/05-tomography-field.jpg" },
+      { src: "images/hero/06-tomography-tent.jpg" },
+      { src: "images/hero/07-rphi-detector.jpg" },
+      { src: "images/hero/08-rphi-boards.jpg" },
+      { src: "images/hero/09-lhc-tunnel.jpg" },
+      { src: "images/hero/10-cern-detector.jpg" },
+      { src: "images/hero/11-tomography-lab.jpg" }
     ],
     tagline: {
       en: "Training and research in particle detection, signal analysis and accelerator physics.",

@@ -104,8 +104,14 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--c-primary); line-height
 .hero__slides, .hero__shade { position: absolute; inset: 0; }
 .hero__slides { z-index: 0; }
 /* fade out (0.8 s) → then the next photo fades in (0.8 s, starting after the first) */
-.hero__slide { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; opacity: 0; transform: scale(1.04); transition: opacity .8s ease, transform .8s linear .8s; }
+.hero__slide { position: absolute; inset: 0; isolation: isolate; overflow: hidden; background-image: var(--bg); background-size: cover; background-repeat: no-repeat; background-position: center; opacity: 0; transform: scale(1.04); transition: opacity .8s ease, transform .8s linear .8s; }
 .hero__slide.is-active { opacity: 1; transform: scale(1); transition: opacity .8s ease .8s, transform 7s linear .8s; }
+/* fit "whole" (default): the whole photo, on the right, over a blurred copy of itself */
+.hero__slide--whole { background-image: none; }
+.hero__slide--whole::before, .hero__slide--whole::after { content: ""; position: absolute; background-repeat: no-repeat; background-image: var(--bg); }
+.hero__slide--whole::before { inset: -40px; background-size: cover; background-position: center; filter: blur(24px) brightness(.75); }
+.hero__slide--whole::after { inset: 0; background-size: contain; background-position: right center; }
+@media (max-width: 760px) { .hero__slide--whole::after { background-position: center; } }
 .hero__shade { z-index: 1; background: linear-gradient(90deg, rgb(16 45 78 / 88%) 0%, rgb(16 45 78 / 62%) 46%, rgb(16 45 78 / 12%) 100%); }
 .hero--slides .hero__inner { position: relative; z-index: 2; }
 .hero__dots { position: absolute; z-index: 3; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 8px; }

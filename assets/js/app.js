@@ -672,7 +672,7 @@
         this.slides = slides;
         return `<section class="hero hero--image hero--slides">
           <div class="hero__slides" aria-hidden="true">${slides.map((s, k) =>
-            `<div class="hero__slide${k ? "" : " is-active"}" data-bg="${esc(s.src)}" style="background-position:${esc(s.position || "center")};${k ? "" : `background-image:url('${esc(s.src)}')`}"></div>`).join("")}</div>
+            `<div class="hero__slide hero__slide--${s.fit === "cover" ? "cover" : "whole"}${k ? "" : " is-active"}" data-bg="${esc(new URL(s.src, location.href).href)}"${s.position ? ` style="background-position:${esc(s.position)}"` : ""}></div>`).join("")}</div>
           <div class="hero__shade" aria-hidden="true"></div>
           ${slides.length > 1 ? `<div class="hero__dots">${slides.map((s, k) =>
             `<button type="button" class="hero__dot${k ? "" : " is-active"}" data-slide="${k}" aria-label="${k + 1} / ${slides.length}"></button>`).join("")}</div>` : ""}`;
@@ -681,9 +681,9 @@
     }
     startSlides(H) {
       const root = this.main.querySelector(".hero--slides");
-      if (!root || (this.slides || []).length < 2) return;
+      if (!root) return;
       const slides = [...root.querySelectorAll(".hero__slide")], dots = [...root.querySelectorAll(".hero__dot")];
-      const load = (k) => { const el = slides[k]; if (el && !el.style.backgroundImage) el.style.backgroundImage = `url('${el.dataset.bg}')`; };
+      const load = (k) => { const el = slides[k]; if (el && !el.dataset.on) { el.dataset.on = 1; el.style.setProperty("--bg", `url('${el.dataset.bg}')`); } };
       let cur = 0, timer = null;
       const show = (k) => {
         k = (k + slides.length) % slides.length; load(k); load(k + 1 < slides.length ? k + 1 : 0);
@@ -692,6 +692,8 @@
       };
       // always rotate (with "reduce motion" switched on in the OS the change is instant, without fade/zoom: see CSS)
       const play = () => { clearInterval(timer); timer = setInterval(() => show(cur + 1), H.heroInterval || 6000); };
+      load(0);
+      if (slides.length < 2) return;
       dots.forEach((d) => d.addEventListener("click", () => { show(+d.dataset.slide); play(); }));
       load(1); play();
     }
