@@ -103,8 +103,9 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--c-primary); line-height
 .hero--slides { position: relative; isolation: isolate; overflow: hidden; background: var(--hero-bg) !important; }
 .hero__slides, .hero__shade { position: absolute; inset: 0; }
 .hero__slides { z-index: 0; }
-.hero__slide { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; opacity: 0; transform: scale(1.04); transition: opacity 1.4s ease, transform 7s linear; }
-.hero__slide.is-active { opacity: 1; transform: scale(1); }
+/* fade out (0.8 s) → then the next photo fades in (0.8 s, starting after the first) */
+.hero__slide { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; opacity: 0; transform: scale(1.04); transition: opacity .8s ease, transform .8s linear .8s; }
+.hero__slide.is-active { opacity: 1; transform: scale(1); transition: opacity .8s ease .8s, transform 7s linear .8s; }
 .hero__shade { z-index: 1; background: linear-gradient(90deg, rgb(16 45 78 / 88%) 0%, rgb(16 45 78 / 62%) 46%, rgb(16 45 78 / 12%) 100%); }
 .hero--slides .hero__inner { position: relative; z-index: 2; }
 .hero__dots { position: absolute; z-index: 3; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 8px; }
@@ -112,7 +113,7 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--c-primary); line-height
 .hero__dot:hover { background: rgba(255,255,255,.6); }
 .hero__dot.is-active { background: #fff; transform: scale(1.25); }
 @media (max-width: 760px) { .hero__shade { background: linear-gradient(180deg, rgb(16 45 78 / 80%) 0%, rgb(16 45 78 / 70%) 100%); } }
-@media (prefers-reduced-motion: reduce) { .hero__slide { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero__slide, .hero__slide.is-active { transform: none; } } /* keep the fade, drop the zoom */
 .hero__short { display: block; font: 600 .95rem/1 var(--font-mono); letter-spacing: .3em; color: var(--track-color-2); margin-bottom: 14px; }
 .hero .btn-row { margin-top: 28px; }
 .hero .btn--ghost { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.35); }
@@ -369,6 +370,9 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--c-primary); line-height
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
+  /* home carousel: keep a gentle fade even with "reduce motion" on */
+  .hero .hero__slide { transition: opacity .8s ease !important; }
+  .hero .hero__slide.is-active { transition: opacity .8s ease .8s !important; }
 }
 /* If JS fails, never hide content */
 html:not(.is-ready) .reveal { opacity: 1; transform: none; }
