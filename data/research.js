@@ -14,7 +14,7 @@
  *    image:   "images/research/muon-tomography.jpg",
  *    imagePosition: "50% 50%",           // optional crop focus
  *    gallery: [ "images/research/extra-1.jpg" ],
- *    imageFit: "whole",                  // optional: show the whole picture, no cropping
+ *    imageFit: "whole",                  // optional: always whole picture + blur. Default: automatic (crop if the shape fits)
  *    links:   [ { label: "Website", url: "https://..." } ],
  *    order: 1,
  *    hidden: false
@@ -214,7 +214,6 @@ LAB.research = [
     title: { en: "Data Analysis, Software & Machine Learning", el: "Ανάλυση Δεδομένων, Λογισμικό & Μηχανική Μάθηση" },
     categories: ["accelerator-physics", "european"],
     image: "images/research/data-analysis-ml.jpg",
-    imageFit: "whole",
     summary: {
       en: "ATLAS physics analyses, detector-data reconstruction (Micromegas, PICOSEC), machine learning and GRID computing.",
       el: "Αναλύσεις φυσικής στο ATLAS, ανακατασκευή δεδομένων ανιχνευτών (Micromegas, PICOSEC), μηχανική μάθηση και υπολογιστικό GRID."

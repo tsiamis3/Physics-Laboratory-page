@@ -21,7 +21,7 @@
 (function () {
   "use strict";
 
-  const LAB = window.LAB || {};
+  const LAB = (window.LAB = window.LAB || {});
   const SITE = LAB.site || {};
 
   /* ---------- small helpers ---------- */
@@ -36,6 +36,19 @@
   const reducedMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const plain = (html) => { const d = document.createElement("div"); d.innerHTML = html || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); };
   const clip = (text, n) => (text.length > n ? text.slice(0, n).replace(/\s+\S*$/, "") + "…" : text);
+  /* Photo shape check: if a photo differs from its frame's shape by more than FIT_TOLERANCE (20 %),
+     it is shown whole over a blurred copy of itself instead of being cropped. */
+  const FIT_TOLERANCE = 0.2;
+  LAB.fitAuto = (img) => {
+    const [a, b] = String(img.dataset.ratio || "16/9").split("/").map(Number);
+    const box = a / (b || 1), photo = img.naturalWidth / img.naturalHeight;
+    if (!photo || !box || Math.abs(Math.log(photo / box)) <= Math.log(1 + FIT_TOLERANCE) || img.classList.contains("is-whole")) return;
+    img.classList.add("is-whole");
+    const bg = document.createElement("span");
+    bg.className = "media__backdrop"; bg.setAttribute("aria-hidden", "true");
+    bg.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+    img.after(bg);
+  };
   const isExternal = (url) => /^(https?:)?\/\//i.test(url || "");
 
   /* =================================================================
@@ -122,10 +135,12 @@
     /** Image box that keeps its ratio on every screen; photo is cropped (or contained for logos) */
     media(src, alt, { ratio = "16/9", position, fit, fallback = "", cls = "" } = {}) {
       // fit: "contain" = logo on white with margins, "whole" = whole photo over a blurred copy of itself
+      // fit: "auto" = crop if the photo has about the right shape, otherwise "whole" (checked when it loads, see fitAuto)
       const whole = fit === "whole" && src;
       const style = `--ratio:${ratio};${position ? `--pos:${position};` : ""}`;
       const imgCls = fit === "contain" ? ' class="is-contain"' : whole ? ' class="is-whole"' : "";
-      const img = src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${imgCls} onerror="this.remove()">` : "";
+      const auto = fit === "auto" && src ? ` data-ratio="${esc(ratio)}" onload="LAB.fitAuto(this)"` : "";
+      const img = src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${imgCls}${auto} onerror="this.remove()">` : "";
       const backdrop = whole ? `<span class="media__backdrop" style="background-image:url('${esc(src)}')" aria-hidden="true"></span>` : "";
       return `<div class="media ${fit === "contain" ? "media--contain " : ""}${cls}" style="${style}">${img}${backdrop}${fallback}</div>`;
     }
@@ -451,7 +466,7 @@
     get detailPage() { return "research-area.html"; }
     get listPage() { return "research.html"; }
     get listTitleKey() { return "research.title"; }
-    banner(r, ratio = "16/9", cls = "") { return this.ui.media(r.image, this.title(r), { ratio, position: r.imagePosition, fit: r.imageFit, fallback: Art.pattern(r.id), cls }); }
+    banner(r, ratio = "16/9", cls = "") { return this.ui.media(r.image, this.title(r), { ratio, position: r.imagePosition, fit: r.imageFit || "auto", fallback: Art.pattern(r.id), cls }); }
     categoryLabels(r) { return (r.categories || []).map((c) => (SITE.researchCategories || []).find((x) => x.id === c)).filter(Boolean).map((c) => c.label); }
     membersIn(r) { return this.site.col.members.items().filter((p) => (p.research || []).includes(r.id)); }
     projectsIn(r) { return this.site.col.projects.items().filter((p) => (p.research || []).includes(r.id)); }
@@ -509,7 +524,7 @@
     }
     badge(p) { const s = this.status(p); return s ? `<span class="badge badge--${s}">${esc(this.i.t("projects." + s))}</span>` : ""; }
     period(p) { return p.start || p.end ? `${this.i.date(p.start)} – ${p.end ? this.i.date(p.end) : this.i.t("projects.present")}` : ""; }
-    banner(p, ratio = "16/9", cls = "") { return this.ui.media(p.image, p.acronym || this.title(p), { ratio, position: p.imagePosition, fit: p.imageFit, fallback: Art.pattern(p.id), cls }); }
+    banner(p, ratio = "16/9", cls = "") { return this.ui.media(p.image, p.acronym || this.title(p), { ratio, position: p.imagePosition, fit: p.imageFit || "auto", fallback: Art.pattern(p.id), cls }); }
     head(p) { return `<div class="card__row">${p.acronym ? `<span class="acronym">${esc(p.acronym)}</span>` : ""}${this.badge(p)}</div>`; }
     factsOf(p) {
       const i = this.i;
@@ -565,7 +580,7 @@
     get detailPage() { return "facility.html"; }
     get listPage() { return "facilities.html"; }
     get listTitleKey() { return "facilities.title"; }
-    banner(f, ratio = "16/9", cls = "") { return this.ui.media(f.image, this.title(f), { ratio, position: f.imagePosition, fit: f.imageFit, fallback: Art.pattern(f.id), cls }); }
+    banner(f, ratio = "16/9", cls = "") { return this.ui.media(f.image, this.title(f), { ratio, position: f.imagePosition, fit: f.imageFit || "auto", fallback: Art.pattern(f.id), cls }); }
     card(f, k) {
       return this.cardLink(f, k, `${this.banner(f)}
         <div class="card__body"><h3 class="card__title">${esc(this.title(f))}</h3>
@@ -623,12 +638,12 @@
         <div class="news-item__body"><div class="card__row">${this.badges(n)}</div>
           <h3 class="news-item__title">${esc(this.title(n))}</h3>
           ${n.summary ? `<p class="card__text">${esc(this.i.pick(n.summary))}</p>` : ""}</div>
-        ${n.image ? this.ui.media(n.image, this.title(n), { ratio: "4/3", position: n.imagePosition, cls: "news-item__thumb" }) : ""}`,
+        ${n.image ? this.ui.media(n.image, this.title(n), { ratio: "4/3", position: n.imagePosition, fit: n.imageFit || "auto", cls: "news-item__thumb" }) : ""}`,
         `news-item${n.image ? " has-image" : ""}`);
     }
     preview(n) {
       const i = this.i;
-      return `<div class="preview">${n.image ? this.ui.media(n.image, this.title(n), { ratio: "21/9", position: n.imagePosition, cls: "preview__banner" }) : ""}
+      return `<div class="preview">${n.image ? this.ui.media(n.image, this.title(n), { ratio: "21/9", position: n.imagePosition, fit: n.imageFit || "auto", cls: "preview__banner" }) : ""}
         <div class="preview__main"><div class="card__row">${this.badges(n)}<time class="muted" datetime="${esc(n.date)}">${esc(i.date(n.date))}</time></div>
           <h2 class="detail__title">${esc(this.title(n))}</h2>
           <p class="preview__text">${esc(clip(plain(i.pick(n.body)) || i.pick(n.summary), 320))}</p>
@@ -641,7 +656,7 @@
         <div class="detail-page__grid">
           <article class="detail-page__main">
             <div class="card__row reveal">${this.badges(n)}<time class="muted" datetime="${esc(n.date)}">${esc(i.date(n.date))}</time></div>
-            ${n.image ? ui.media(n.image, this.title(n), { ratio: "16/9", position: n.imagePosition, cls: "detail-page__banner reveal" }) : ""}
+            ${n.image ? ui.media(n.image, this.title(n), { ratio: "16/9", position: n.imagePosition, fit: n.imageFit || "auto", cls: "detail-page__banner reveal" }) : ""}
             <div class="prose reveal">${i.pick(n.body) || `<p>${esc(i.pick(n.summary))}</p>`}</div>
             ${n.gallery && n.gallery.length ? `<section class="reveal">${ui.h(i.t("gallery"))}${ui.gallery(n.gallery, "n-" + n.id)}</section>` : ""}
             ${n.links && n.links.length ? `<section class="reveal">${ui.h(i.t("links"))}${ui.links(n.links)}</section>` : ""}

@@ -12,7 +12,7 @@
  *    summary: { en: "Short text for the card", el: "..." },
  *    description: { en: "<p>Full text, HTML allowed</p>", el: "<p>...</p>" },
  *    image:   "images/projects/ifigeneia.png",    // logo or photo
- *    imageFit: "contain",                 // "contain" for logos (whole logo visible), omit for photos
+ *    imageFit: "cover",                   // optional: always crop. Default: crop if the shape fits, else whole photo + blurred margins
  *    status:  "ongoing",                  // "ongoing" | "completed"  (or leave out)
  *    start:   "2025-01",  end: "2028-12", // YYYY or YYYY-MM (optional)
  *    funding: { en: "Horizon Europe", el: "Horizon Europe" },
@@ -39,7 +39,7 @@ LAB.projects = [
       el: "Τεχνολογία συμπαγών γραμμικών επιταχυντών για ιατρικά ραδιοϊσότοπα"
     },
     image: "images/projects/ifigeneia.png",
-    imageFit: "contain",
+    imageFit: "whole",                  // logo: never crop
     funding: { en: "Horizon Europe", el: "Horizon Europe" },
     grant: "101186921",
     role: { en: "Coordinator (AUTH)", el: "Συντονιστής (ΑΠΘ)" },
@@ -82,7 +82,7 @@ LAB.projects = [
       el: "Απεικόνιση με μιόνια για μη επεμβατική αρχαιολογική έρευνα"
     },
     image: "images/projects/ekaty.png",
-    imageFit: "contain",
+    imageFit: "whole",                  // logo: never crop
     website: "https://yfos.gr/research-hub/#ekaty",
     summary: {
       en: "Micromegas-based muon imaging telescopes that reveal hidden structures in archaeological sites without excavation.",
@@ -131,7 +131,7 @@ LAB.projects = [
       el: "Ανάπτυξη Ανιχνευτών και Τεχνολογίες για τη Φυσική Υψηλών Ενεργειών"
     },
     image: "images/projects/detanet.png",
-    imageFit: "contain",
+    imageFit: "whole",                  // logo: never crop
     website: "https://www.demokritos.gr/national-research-infrastructures/",
     summary: {
       en: "National research infrastructure for detector development and advanced electronics for High Energy Physics in Greece.",
