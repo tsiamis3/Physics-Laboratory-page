@@ -552,3 +552,20 @@ html:not(.is-ready) .reveal { opacity: 1; transform: none; }
   .theme-switch__label { display: inline; }
   .theme-menu { position: static; margin-top: 8px; box-shadow: none; }
 }
+
+/* ---------- research area: activities (sections) ---------- */
+.detail-page__figure { margin: 0 0 28px; }
+.detail-page__figure .detail-page__banner { margin-bottom: 0; }
+.credit { margin: 6px 2px 0; font-size: .75rem; color: var(--c-muted); }
+.rsec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; padding: 28px 0; border-top: 1px solid var(--c-border); }
+.detail-page__main > .rsec:first-child, .detail-page__main > .prose + .rsec { border-top: 0; padding-top: 0; }
+.rsec--text { grid-template-columns: 1fr; }
+.rsec__media { margin: 0; }
+.rsec__media .media { border-radius: var(--radius); box-shadow: var(--shadow); }
+.rsec__title { font-size: clamp(1.2rem, 2.4vw, 1.45rem); margin: 0 0 10px; }
+.rsec__body .prose { max-width: none; }
+.rsec__body .prose p:last-child { margin-bottom: 0; }
+.rsec__body .people-mini, .rsec__body .gallery, .rsec__body .btn-row { margin-top: 14px; }
+.rsec--sub { margin-left: clamp(0px, 3vw, 32px); padding-left: clamp(12px, 2vw, 20px); border-left: 3px solid var(--c-accent-soft); }
+.rsec--sub .rsec__title { font-size: 1.12rem; color: var(--c-accent); }
+@media (max-width: 720px) { .rsec { grid-template-columns: 1fr; gap: 14px; } .rsec--sub { margin-left: 0; } }

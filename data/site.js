@@ -76,7 +76,7 @@ LAB.site = {
           en: "Emphasis on the innovative instrumentation and detection principles developed over the last decade.",
           el: "Έμφαση στην καινοτόμο οργανολογία και στις αρχές ανίχνευσης που αναπτύχθηκαν την τελευταία δεκαετία."
         },
-        link: "research-area.html?id=instrumentation"
+        link: "research-area.html?id=detectors"
       }
     ],
     intro: {

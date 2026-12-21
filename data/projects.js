@@ -71,7 +71,7 @@ LAB.projects = [
            πολιτιστικής κληρονομιάς, ενισχύοντας τη συνεργασία ακαδημαϊκού χώρου, βιομηχανίας και κοινωνίας μέσω ενός
            μοντέλου καινοτομίας τετραπλής έλικας.</p>`
     },
-    research: ["accelerator-physics"],
+    research: ["accelerator-physics", "applications"],
     order: 1
   },
   {
@@ -120,7 +120,7 @@ LAB.projects = [
            γεωμετρική ευθυγράμμιση των εξαρτημάτων, που είναι κρίσιμα για την ακριβή θέση X–Y στο σύστημα Micromegas.</p>`
     },
     partners: ["YFOS"],
-    research: ["muon-tomography", "instrumentation"],
+    research: ["applications", "detectors"],
     order: 2
   },
   {
@@ -177,7 +177,7 @@ LAB.projects = [
            στην οργανολογία ανιχνευτών, τα ηλεκτρονικά ακριβείας και την πειραματική σωματιδιακή φυσική, διευκολύνοντας
            τη συμμετοχή σε απαιτητικά διεθνή ερευνητικά προγράμματα και προγράμματα κατασκευής ανιχνευτών.</p>`
     },
-    research: ["instrumentation", "atlas-lhc"],
+    research: ["detectors", "particle-physics"],
     order: 3
   },
   {
@@ -228,7 +228,7 @@ LAB.projects = [
            οργανολογίας ανιχνευτών, του επιστημονικού υπολογισμού και της ανάλυσης ακριβείας στη σωματιδιακή φυσική.</p>`
     },
     people: ["charikleia-petridou", "dimitrios-sampsonidis", "konstantinos-kordas"],
-    research: ["atlas-lhc", "data-analysis-ml"],
+    research: ["particle-physics"],
     order: 4
   },
   {
@@ -260,7 +260,7 @@ LAB.projects = [
            περιλαμβάνει επεξεργασία σήματος και αξιολόγηση παραμέτρων απόδοσης του ανιχνευτή, όπως η αποδοτικότητα, ο
            χρονισμός και η χωρική διακριτική ικανότητα.</p>`
     },
-    research: ["instrumentation", "data-analysis-ml"],
+    research: ["detectors"],
     order: 5
   }
 ];

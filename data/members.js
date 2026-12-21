@@ -24,7 +24,7 @@
  *    office:   { en: "Physics building, room ...", el: "Κτίριο Φυσικής, γραφείο ..." },
  *    short:    { en: "One line under the name", el: "..." },
  *    bio:      { en: "<p>Biography, HTML allowed</p>", el: "<p>...</p>" },
- *    research: ["muon-tomography"],   // ids from data/research.js  (links both ways automatically)
+ *    research: ["particle-physics"],   // ids from data/research.js  (links both ways automatically)
  *    links: [
  *      { label: "Google Scholar", url: "https://scholar.google.com/..." },
  *      { label: "ORCID", url: "https://orcid.org/..." }
@@ -47,7 +47,7 @@ LAB.members = [
     photo: "images/members/dimitrios-sampsonidis.jpg",
     email: "sampson@physics.auth.gr",
     cv: "https://www.physics.auth.gr/uploads/person/translation/cv/217/CV-Sampsonidis.pdf",
-    research: ["atlas-lhc","ifigeneia"],
+    research: ["particle-physics", "accelerator-physics"],
     order: 1
   },
   {
@@ -67,11 +67,12 @@ LAB.members = [
     photo: "images/members/konstantinos-kordas.jpg",
     email: "kostas.kordas@cern.ch",
     cv: "https://www.physics.auth.gr/wp-content/uploads/2026/05/Kordas_shortCV_2026_gr.pdf",
-    research: ["atlas-lhc"],
+    research: ["particle-physics"],
     order: 3
   },
   {
     id: "spyros-argyropoulos",
+    research: ["particle-physics"],
     name: { en: "Spyros Argyropoulos", el: "Σπύρος Αργυρόπουλος" },
     group: "faculty",
     position: { en: "Associate Professor", el: "Αναπληρωτής Καθηγητής" },
@@ -128,7 +129,7 @@ LAB.members = [
     photo: "images/members/charikleia-petridou.jpg",
     email: "petridou@physics.auth.gr",
     cv: "https://www.physics.auth.gr/wp-content/uploads/2025/02/Petridou-chariclia-cv.pdf",
-    research: ["atlas-lhc"],
+    research: ["particle-physics"],
     order: 7
   },
 
@@ -157,6 +158,7 @@ LAB.members = [
   /* ---------------- PhD students ---------------- */
   {
     id: "dimitra-amperiadou",
+    research: ["particle-physics"],
     name: { en: "Dimitra Amperiadou", el: "Δήμητρα Αμπεριάδου" },
     group: "phd",
     position: { en: "PhD Student", el: "Υποψήφια Διδάκτωρ" },

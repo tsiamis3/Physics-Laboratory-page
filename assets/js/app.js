@@ -468,11 +468,30 @@
     get listTitleKey() { return "research.title"; }
     banner(r, ratio = "16/9", cls = "") { return this.ui.media(r.image, this.title(r), { ratio, position: r.imagePosition, fit: r.imageFit || "auto", fallback: Art.pattern(r.id), cls }); }
     categoryLabels(r) { return (r.categories || []).map((c) => (SITE.researchCategories || []).find((x) => x.id === c)).filter(Boolean).map((c) => c.label); }
-    membersIn(r) { return this.site.col.members.items().filter((p) => (p.research || []).includes(r.id)); }
-    projectsIn(r) { return this.site.col.projects.items().filter((p) => (p.research || []).includes(r.id)); }
+    /* an area also answers to its old ids (aliases), so old links keep working */
+    get(id) { return super.get(id) || (LAB.research || []).find((x) => x && !x.hidden && (x.aliases || []).includes(id)); }
+    ids(r) { return [r.id, ...(r.aliases || [])]; }
+    membersIn(r) { const ids = this.ids(r); return this.site.col.members.items().filter((p) => (p.research || []).some((x) => ids.includes(x))); }
+    projectsIn(r) { const ids = this.ids(r); return this.site.col.projects.items().filter((p) => (p.research || []).some((x) => ids.includes(x))); }
     related(r) {
       const cats = new Set(r.categories || []);
-      return this.items().filter((x) => x.id !== r.id && (x.categories || []).some((c) => cats.has(c))).slice(0, 4);
+      return this.items().filter((x) => x.id !== r.id && (!cats.size || (x.categories || []).some((c) => cats.has(c)))).slice(0, 6);
+    }
+    credit(text) { return text ? `<p class="credit">${esc(this.i.pick(text))}</p>` : ""; }
+    /** one activity of the area: picture (left/right, alternating) + title + text */
+    section(s, k, r) {
+      const i = this.i, ui = this.ui, title = i.pick(s.title), text = i.pick(s.text);
+      if (!text && !s.image) return "";
+      const people = this.membersOf(s.people);
+      const pic = s.image ? `<figure class="rsec__media">${ui.media(s.image, title, { ratio: "4/3", position: s.imagePosition, fit: s.imageFit || "auto" })}${this.credit(s.credit)}</figure>` : "";
+      return `<section class="rsec${s.sub ? " rsec--sub" : ""}${pic ? "" : " rsec--text"} reveal">
+        ${pic}<div class="rsec__body">
+          ${title ? `<h2 class="rsec__title">${esc(title)}</h2>` : ""}
+          <div class="prose">${text}</div>
+          ${people.length ? this.peopleMini(people) : ""}
+          ${s.gallery && s.gallery.length ? ui.gallery(s.gallery, `r-${r.id}-${k}`) : ""}
+          ${s.links && s.links.length ? ui.links(s.links) : ""}
+        </div></section>`;
     }
     card(r, k) {
       return this.cardLink(r, k, `${this.banner(r)}
@@ -493,11 +512,14 @@
     }
     full(r) {
       const i = this.i, ui = this.ui, people = this.membersIn(r), projects = this.projectsIn(r), rel = this.related(r);
+      const intro = i.pick(r.description) || `<p>${esc(i.pick(r.summary))}</p>`;
       return `<div class="container detail-page">
-        ${this.banner(r, "21/9", "detail-page__banner reveal")}
+        <figure class="detail-page__figure reveal">${this.banner(r, "21/9", "detail-page__banner")}${this.credit(r.imageCredit)}</figure>
         <div class="detail-page__grid">
           <article class="detail-page__main">
-            <div class="prose reveal">${i.pick(r.description) || `<p>${esc(i.pick(r.summary))}</p>`}</div>
+            ${r.descriptionImage ? this.section({ text: r.description, image: r.descriptionImage, credit: r.descriptionCredit }, "intro", r)
+              : `<div class="prose reveal">${intro}</div>`}
+            ${(r.sections || []).map((sec, k) => this.section(sec, k, r)).join("")}
             ${r.gallery && r.gallery.length ? `<section class="reveal">${ui.h(i.t("gallery"))}${ui.gallery(r.gallery, "r-" + r.id)}</section>` : ""}
             ${r.links && r.links.length ? `<section class="reveal">${ui.h(i.t("links"))}${ui.links(r.links)}</section>` : ""}
           </article>
